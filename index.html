@@ -3,131 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="天天猜歌 🎵">
+<meta property="og:description" content="每天三題中文猜歌：老歌／經典／饒舌。聽 0.5 秒就猜得出來嗎？">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
 <title>天天猜歌</title>
 <style>
   :root{
-    --bg:#0e1116; --panel:#171c24; --panel2:#1e2530; --line:#2b3441;
-    --text:#e8edf4; --muted:#8b97a8; --accent:#22c8a0; --accent2:#1aa585;
-    --wrong:#e05563; --skip:#5b6675; --star:#ffcc4d;
+    --bg:#ffffff; --ink:#1a1a1b; --muted:#787c7e; --line:#d3d6da; --line-soft:#edeff1;
+    --accent:#6aaa64; --accent-deep:#538d4e; --wrong:#787c7e; --danger:#d64550;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html{height:100%;}
   body{
-    background:var(--bg); color:var(--text); min-height:100vh;
+    background:var(--bg); color:var(--ink); min-height:100%;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
     display:flex; flex-direction:column; align-items:center;
   }
-  .wrap{width:100%; max-width:520px; padding:16px 16px 48px;}
-  header{ text-align:center; padding:18px 0 10px; border-bottom:1px solid var(--line); }
-  header h1{font-size:26px; letter-spacing:6px;}
-  header h1 .note{color:var(--accent);}
-  header .sub{color:var(--muted); font-size:13px; margin-top:6px;}
-  .tabs{display:flex; gap:8px; margin:16px 0;}
+  button{touch-action:manipulation; font-family:inherit;}
+  .wrap{width:100%; max-width:500px; padding:0 16px 56px;}
+  header{ text-align:center; padding:14px 0 12px; border-bottom:1px solid var(--line); }
+  header h1{font-size:28px; font-weight:900; letter-spacing:8px; text-indent:8px;}
+  header .sub{color:var(--muted); font-size:13px; margin-top:4px; letter-spacing:1px;}
+  /* 模式頁籤：底線式 */
+  .tabs{display:flex; border-bottom:1px solid var(--line); margin-bottom:18px;}
   .tab{
-    flex:1; text-align:center; padding:10px 0; border-radius:10px; cursor:pointer;
-    background:var(--panel); border:1px solid var(--line); color:var(--muted);
-    font-size:15px; user-select:none; transition:all .15s;
+    flex:1; text-align:center; padding:13px 0 11px; cursor:pointer; user-select:none;
+    color:var(--muted); font-size:16px; font-weight:700;
+    border-bottom:3px solid transparent; transition:color .15s;
   }
-  .tab:hover{border-color:var(--accent2);}
-  .tab.active{background:var(--accent); border-color:var(--accent); color:#08110e; font-weight:700;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--ink); border-bottom-color:var(--accent);}
   .tab .done-mark{font-size:12px;}
   .stage-info{
     display:flex; justify-content:space-between; align-items:center;
-    color:var(--muted); font-size:14px; margin:4px 2px 10px;
+    color:var(--muted); font-size:14px; margin:2px 2px 12px;
   }
-  .stage-info b{color:var(--text);}
-  .player-box{
-    background:var(--panel); border:1px solid var(--line); border-radius:14px;
-    padding:18px; display:flex; align-items:center; gap:16px;
-  }
-  .play-btn{
-    width:64px; height:64px; border-radius:50%; border:none; cursor:pointer; flex:none;
-    background:var(--accent); color:#08110e; font-size:26px;
-    display:flex; align-items:center; justify-content:center; transition:transform .1s;
-  }
-  .play-btn:active{transform:scale(.93);}
-  .play-btn:disabled{background:var(--skip); cursor:not-allowed;}
-  .bar-area{flex:1;}
+  .stage-info b{color:var(--ink);}
+  /* 播放區：極簡置中 */
+  .player-box{text-align:center; padding:6px 0 4px;}
   .bar{
-    position:relative; height:14px; background:var(--panel2);
-    border-radius:7px; overflow:hidden; border:1px solid var(--line);
+    position:relative; height:12px; background:var(--line-soft);
+    border-radius:6px; overflow:hidden;
   }
-  .bar .unlocked{position:absolute; left:0; top:0; bottom:0; background:#2a3a44;}
+  .bar .unlocked{position:absolute; left:0; top:0; bottom:0; background:var(--line);}
   .bar .fill{position:absolute; left:0; top:0; bottom:0; background:var(--accent); width:0;}
-  .bar .mark{position:absolute; top:0; bottom:0; width:2px; background:var(--bg); opacity:.9;}
+  .bar .mark{position:absolute; top:0; bottom:0; width:2px; background:var(--bg);}
   .bar-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:5px;}
-  .history{margin:14px 0; display:flex; flex-direction:column; gap:8px;}
+  .play-btn{
+    width:72px; height:72px; border-radius:50%; cursor:pointer; margin-top:14px;
+    background:var(--bg); color:var(--ink); border:2.5px solid var(--ink); font-size:26px;
+    display:inline-flex; align-items:center; justify-content:center; transition:transform .1s, background .15s;
+  }
+  .play-btn:hover{background:var(--line-soft);}
+  .play-btn:active{transform:scale(.93);}
+  .play-btn:disabled{border-color:var(--line); color:var(--line); cursor:not-allowed; background:var(--bg);}
+  /* 猜測紀錄：Wordle 方塊 */
+  .history{margin:16px 0 14px; display:flex; flex-direction:column; gap:7px;}
   .slot{
-    background:var(--panel); border:1px solid var(--line); border-radius:10px;
-    padding:9px 14px; font-size:14px; color:var(--muted); min-height:40px;
+    border:2px solid var(--line); border-radius:4px; min-height:50px;
+    padding:8px 14px; font-size:15px; font-weight:700; color:var(--muted);
     display:flex; align-items:center; gap:10px;
   }
-  .slot.wrong{border-color:var(--wrong); color:var(--text);}
-  .slot.skip{border-color:var(--skip); color:var(--muted);}
-  .slot.correct{border-color:var(--accent); color:var(--text);}
+  .slot.wrong{background:var(--wrong); border-color:var(--wrong); color:#fff;}
+  .slot.skip{border-style:dashed; color:var(--muted); font-weight:400;}
+  .slot.correct{background:var(--accent); border-color:var(--accent); color:#fff;}
+  /* 輸入與按鈕 */
   .guess-row{position:relative;}
   .guess-input{
-    width:100%; padding:13px 14px; font-size:16px; border-radius:10px;
-    border:1px solid var(--line); background:var(--panel); color:var(--text); outline:none;
+    width:100%; padding:14px; font-size:16px; border-radius:4px;
+    border:2px solid var(--line); background:var(--bg); color:var(--ink); outline:none;
   }
-  .guess-input:focus{border-color:var(--accent);}
+  .guess-input::placeholder{color:var(--muted);}
+  .guess-input:focus{border-color:var(--ink);}
   .suggest{
     position:absolute; left:0; right:0; bottom:100%; margin-bottom:6px; z-index:10;
-    background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-    max-height:240px; overflow-y:auto; display:none;
+    background:var(--bg); border:1px solid var(--line); border-radius:8px;
+    box-shadow:0 6px 24px rgba(0,0,0,.12);
+    max-height:250px; overflow-y:auto; display:none;
   }
-  .suggest div{padding:10px 14px; cursor:pointer; font-size:14px;}
-  .suggest div:hover{background:var(--panel);}
-  .suggest .artist{color:var(--muted); font-size:12px; margin-left:8px;}
+  .suggest div{padding:12px 14px; cursor:pointer; font-size:15px; font-weight:500;}
+  .suggest div:hover{background:var(--line-soft);}
+  .suggest .artist{color:var(--muted); font-size:12px; margin-left:8px; font-weight:400;}
   .btn-row{display:flex; gap:10px; margin-top:10px;}
   .btn{
-    flex:1; padding:12px 0; font-size:15px; border-radius:10px; cursor:pointer;
-    border:1px solid var(--line); background:var(--panel); color:var(--text); transition:all .15s;
+    flex:1; min-height:50px; padding:12px 0; font-size:16px; font-weight:700;
+    border-radius:4px; cursor:pointer; letter-spacing:1px;
+    border:2px solid var(--line); background:var(--bg); color:var(--ink); transition:all .15s;
   }
-  .btn:hover{border-color:var(--accent2);}
-  .btn.primary{background:var(--accent); border-color:var(--accent); color:#08110e; font-weight:700;}
+  .btn:hover{border-color:var(--muted);}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .btn.primary:hover{background:var(--accent-deep); border-color:var(--accent-deep);}
   .btn:disabled{opacity:.4; cursor:not-allowed;}
-  .result{
-    background:var(--panel); border:1px solid var(--line); border-radius:14px;
-    padding:22px; text-align:center; margin-top:14px;
-  }
-  .result .stars{font-size:30px; letter-spacing:4px; margin:6px 0 2px; color:var(--star);}
-  .result .verdict{font-size:18px; font-weight:700; margin-bottom:8px;}
-  .result .song{font-size:22px; font-weight:700; margin-top:8px;}
+  /* 結果頁 */
+  .result{text-align:center; padding-top:20px;}
+  .result .verdict{font-size:20px; font-weight:900; letter-spacing:2px;}
+  .result .stars{font-size:34px; margin:10px 0 2px; min-height:44px;}
+  .result .stars .zero{color:var(--muted); font-size:22px; font-weight:700;}
+  .result .stars span{display:inline-block; animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;}
+  @keyframes pop{ from{transform:scale(0) rotate(-30deg); opacity:0;} to{transform:scale(1) rotate(0); opacity:1;} }
+  .result .song{font-size:26px; font-weight:900; margin-top:10px;}
   .result .meta{color:var(--muted); font-size:14px; margin-top:4px;}
-  .result .countdown{color:var(--muted); font-size:13px; margin-top:14px;}
-  .result .countdown b{color:var(--text); font-variant-numeric:tabular-nums;}
-  .yt-reveal{margin-top:14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:#000;}
-  .yt-reveal iframe{width:100%; height:100%;}
-  .stats{
-    display:flex; justify-content:space-around; margin-top:18px; padding:12px;
-    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  .yt-reveal{margin-top:16px; border-radius:8px; overflow:hidden; aspect-ratio:16/9; background:#000; border:1px solid var(--line);}
+  .yt-reveal iframe{width:100%; height:100%; display:block; border:0;}
+  .result .countdown{color:var(--muted); font-size:13px; margin-top:16px;}
+  .result .countdown b{color:var(--ink); font-variant-numeric:tabular-nums; font-size:15px;}
+  /* 星數分布（單一系列長條；今日成績用強調綠） */
+  .dist{margin-top:22px; text-align:left; border-top:1px solid var(--line); padding-top:16px;}
+  .dist-title{font-size:13px; font-weight:700; letter-spacing:2px; color:var(--muted); text-align:center; margin-bottom:10px;}
+  .dist-row{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+  .dist-lbl{width:30px; font-size:13px; font-weight:700; color:var(--ink); text-align:right; flex:none; font-variant-numeric:tabular-nums;}
+  .dist-track{flex:1;}
+  .dist-bar{
+    background:#64686b; color:#fff; font-size:12px; font-weight:700;
+    text-align:right; padding:3px 7px; border-radius:0 3px 3px 0;
+    min-width:26px; width:8%; font-variant-numeric:tabular-nums;
   }
-  .stats .item{text-align:center;}
-  .stats .num{font-size:20px; font-weight:700;}
+  .dist-bar.hl{background:var(--accent-deep);}
+  /* 統計列 */
+  .stats{
+    display:flex; margin-top:22px; border-top:1px solid var(--line); padding-top:14px;
+  }
+  .stats .item{flex:1; text-align:center;}
+  .stats .item + .item{border-left:1px solid var(--line-soft);}
+  .stats .num{font-size:22px; font-weight:900; font-variant-numeric:tabular-nums;}
   .stats .lbl{font-size:12px; color:var(--muted); margin-top:2px;}
   .toast{
-    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
-    background:var(--accent); color:#08110e; padding:10px 22px; border-radius:20px;
+    position:fixed; top:76px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:#fff; padding:11px 22px; border-radius:6px;
     font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99;
+    box-shadow:0 4px 16px rgba(0,0,0,.2); white-space:nowrap;
   }
   .toast.show{opacity:1;}
-  /* 猜題期間把 YT 播放器藏在畫面外（避免標題爆雷），結束後移入 .yt-reveal */
+  /* 猜題期間把 YT 播放器藏在畫面外（避免標題爆雷） */
   #yt-hide{position:fixed; left:-9999px; top:-9999px; width:320px; height:180px;}
   .debug{
-    margin-top:18px; padding:12px; border:1px dashed var(--wrong); border-radius:10px;
+    margin-top:18px; padding:12px; border:1px dashed var(--danger); border-radius:6px;
     font-size:13px; color:var(--muted);
   }
-  .debug input, .debug select{
-    background:var(--panel2); color:var(--text); border:1px solid var(--line);
-    border-radius:6px; padding:4px 8px; margin:2px;
+  .debug b{color:var(--ink);}
+  .debug button{border:1px solid var(--line); background:var(--bg); border-radius:4px; padding:4px 10px; cursor:pointer;}
+  footer{color:var(--muted); font-size:12px; text-align:center; margin-top:26px; line-height:1.8;}
+  /* 小螢幕微調 */
+  @media (max-width:420px){
+    .wrap{padding:0 12px 48px;}
+    header h1{font-size:24px; letter-spacing:6px; text-indent:6px;}
+    .tab{font-size:15px;}
+    .slot{min-height:46px; font-size:14px;}
+    .result .song{font-size:22px;}
   }
-  footer{color:var(--muted); font-size:12px; text-align:center; margin-top:22px; line-height:1.7;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>天天<span class="note">猜歌</span> 🎵</h1>
+    <h1>天天猜歌</h1>
     <div class="sub" id="day-label"></div>
   </header>
 
@@ -140,17 +170,15 @@
     </div>
 
     <div class="player-box">
-      <button class="play-btn" id="play-btn" title="播放片段">▶</button>
-      <div class="bar-area">
-        <div class="bar">
-          <div class="unlocked" id="bar-unlocked"></div>
-          <div class="fill" id="bar-fill"></div>
-          <div class="mark" style="left:8.33%"></div>
-          <div class="mark" style="left:25%"></div>
-          <div class="mark" style="left:50%"></div>
-        </div>
-        <div class="bar-labels"><span>0s</span><span>6s</span></div>
+      <div class="bar">
+        <div class="unlocked" id="bar-unlocked"></div>
+        <div class="fill" id="bar-fill"></div>
+        <div class="mark" style="left:8.33%"></div>
+        <div class="mark" style="left:25%"></div>
+        <div class="mark" style="left:50%"></div>
       </div>
+      <div class="bar-labels"><span>0s</span><span>6s</span></div>
+      <button class="play-btn" id="play-btn" title="播放片段" aria-label="播放片段">▶</button>
     </div>
 
     <div class="history" id="history"></div>
@@ -160,7 +188,7 @@
       <input class="guess-input" id="guess-input" placeholder="輸入歌名或歌手搜尋…" autocomplete="off">
     </div>
     <div class="btn-row">
-      <button class="btn" id="skip-btn">跳過 ⏭（解鎖更長片段）</button>
+      <button class="btn" id="skip-btn">跳過 ⏭</button>
       <button class="btn primary" id="submit-btn">送出答案</button>
     </div>
   </div>
@@ -498,15 +526,35 @@ function renderHistory(st){
     box.appendChild(div);
   }
 }
+function distChart(todayStars){
+  const s = LS.load(LS.statsKey(currentMode), freshStats());
+  const max = Math.max(...s.dist, 1);
+  let rows = "";
+  for (let k = 5; k >= 0; k--){
+    if (k === 4) continue; // 計分沒有 4 星
+    const count = s.dist[k];
+    const w = Math.max(count / max * 100, 8);
+    const hl = k === todayStars ? " hl" : "";
+    rows += `<div class="dist-row">
+      <span class="dist-lbl">${k}★</span>
+      <div class="dist-track"><div class="dist-bar${hl}" style="width:${w}%">${count}</div></div>
+    </div>`;
+  }
+  return `<div class="dist"><div class="dist-title">星數分布</div>${rows}</div>`;
+}
 function renderResult(st){
   const song = currentSong();
   const box = document.getElementById("result");
   const verdict = st.win
     ? `第 ${st.history.length} 段猜中！`
     : "可惜，沒猜中 😢";
+  const starSpans = st.stars > 0
+    ? Array.from({length: st.stars}, (_, i) =>
+        `<span style="animation-delay:${i * 0.12}s">⭐</span>`).join("")
+    : `<span class="zero">0 ⭐</span>`;
   box.innerHTML = `
     <div class="verdict">${verdict}</div>
-    <div class="stars">${st.stars > 0 ? "⭐".repeat(st.stars) : "0 ⭐"}</div>
+    <div class="stars">${starSpans}</div>
     <div class="song">${song.title}</div>
     <div class="meta">${song.artist}・${song.year} 年</div>
     <div class="yt-reveal"><iframe
@@ -516,7 +564,8 @@ function renderResult(st){
     <div class="btn-row">
       <button class="btn primary" id="share-btn">複製結果分享 📋</button>
     </div>
-    <div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>`;
+    <div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>
+    ${distChart(st.stars)}`;
   box.style.display = "";
   document.getElementById("share-btn").onclick = copyShare;
 }
@@ -526,8 +575,8 @@ function renderStats(){
   document.getElementById("stats").innerHTML = `
     <div class="item"><div class="num">${s.played}</div><div class="lbl">已玩題數</div></div>
     <div class="item"><div class="num">${s.played ? Math.round(s.won / s.played * 100) : 0}%</div><div class="lbl">答對率</div></div>
-    <div class="item"><div class="num">${avg} ⭐</div><div class="lbl">平均星數</div></div>
-    <div class="item"><div class="num">${s.streak} 🔥</div><div class="lbl">連勝</div></div>`;
+    <div class="item"><div class="num">${avg}</div><div class="lbl">平均星數</div></div>
+    <div class="item"><div class="num">${s.streak}</div><div class="lbl">連勝 🔥</div></div>`;
 }
 function renderDebug(){
   if (!DEBUG) return;
@@ -537,7 +586,7 @@ function renderDebug(){
   box.innerHTML = `🔧 DEBUG — 今日答案：<b>${song ? song.title + "／" + song.artist : "（無可用歌曲）"}</b>
     ・start=${song ? song.start : "-"}s・day #${effectiveDayNum()}<br>
     換日測試：網址加 <code>&day=1</code>（偏移天數）；清除今日進度：
-    <button class="btn" style="flex:none;padding:4px 10px" id="dbg-clear">清除</button>`;
+    <button id="dbg-clear">清除</button>`;
   document.getElementById("dbg-clear").onclick = () => {
     localStorage.removeItem(LS.stateKey(currentMode)); location.reload();
   };
