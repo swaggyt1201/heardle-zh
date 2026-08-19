@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天天猜歌</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#171c24; --panel2:#1e2530; --line:#2b3441;
+    --text:#e8edf4; --muted:#8b97a8; --accent:#22c8a0; --accent2:#1aa585;
+    --wrong:#e05563; --skip:#5b6675; --star:#ffcc4d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text); min-height:100vh;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .wrap{width:100%; max-width:520px; padding:16px 16px 48px;}
+  header{ text-align:center; padding:18px 0 10px; border-bottom:1px solid var(--line); }
+  header h1{font-size:26px; letter-spacing:6px;}
+  header h1 .note{color:var(--accent);}
+  header .sub{color:var(--muted); font-size:13px; margin-top:6px;}
+  .tabs{display:flex; gap:8px; margin:16px 0;}
+  .tab{
+    flex:1; text-align:center; padding:10px 0; border-radius:10px; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line); color:var(--muted);
+    font-size:15px; user-select:none; transition:all .15s;
+  }
+  .tab:hover{border-color:var(--accent2);}
+  .tab.active{background:var(--accent); border-color:var(--accent); color:#08110e; font-weight:700;}
+  .tab .done-mark{font-size:12px;}
+  .stage-info{
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--muted); font-size:14px; margin:4px 2px 10px;
+  }
+  .stage-info b{color:var(--text);}
+  .player-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:18px; display:flex; align-items:center; gap:16px;
+  }
+  .play-btn{
+    width:64px; height:64px; border-radius:50%; border:none; cursor:pointer; flex:none;
+    background:var(--accent); color:#08110e; font-size:26px;
+    display:flex; align-items:center; justify-content:center; transition:transform .1s;
+  }
+  .play-btn:active{transform:scale(.93);}
+  .play-btn:disabled{background:var(--skip); cursor:not-allowed;}
+  .bar-area{flex:1;}
+  .bar{
+    position:relative; height:14px; background:var(--panel2);
+    border-radius:7px; overflow:hidden; border:1px solid var(--line);
+  }
+  .bar .unlocked{position:absolute; left:0; top:0; bottom:0; background:#2a3a44;}
+  .bar .fill{position:absolute; left:0; top:0; bottom:0; background:var(--accent); width:0;}
+  .bar .mark{position:absolute; top:0; bottom:0; width:2px; background:var(--bg); opacity:.9;}
+  .bar-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:5px;}
+  .history{margin:14px 0; display:flex; flex-direction:column; gap:8px;}
+  .slot{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:9px 14px; font-size:14px; color:var(--muted); min-height:40px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .slot.wrong{border-color:var(--wrong); color:var(--text);}
+  .slot.skip{border-color:var(--skip); color:var(--muted);}
+  .slot.correct{border-color:var(--accent); color:var(--text);}
+  .guess-row{position:relative;}
+  .guess-input{
+    width:100%; padding:13px 14px; font-size:16px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel); color:var(--text); outline:none;
+  }
+  .guess-input:focus{border-color:var(--accent);}
+  .suggest{
+    position:absolute; left:0; right:0; bottom:100%; margin-bottom:6px; z-index:10;
+    background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    max-height:240px; overflow-y:auto; display:none;
+  }
+  .suggest div{padding:10px 14px; cursor:pointer; font-size:14px;}
+  .suggest div:hover{background:var(--panel);}
+  .suggest .artist{color:var(--muted); font-size:12px; margin-left:8px;}
+  .btn-row{display:flex; gap:10px; margin-top:10px;}
+  .btn{
+    flex:1; padding:12px 0; font-size:15px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel); color:var(--text); transition:all .15s;
+  }
+  .btn:hover{border-color:var(--accent2);}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#08110e; font-weight:700;}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+  .result{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:22px; text-align:center; margin-top:14px;
+  }
+  .result .stars{font-size:30px; letter-spacing:4px; margin:6px 0 2px; color:var(--star);}
+  .result .verdict{font-size:18px; font-weight:700; margin-bottom:8px;}
+  .result .song{font-size:22px; font-weight:700; margin-top:8px;}
+  .result .meta{color:var(--muted); font-size:14px; margin-top:4px;}
+  .result .countdown{color:var(--muted); font-size:13px; margin-top:14px;}
+  .result .countdown b{color:var(--text); font-variant-numeric:tabular-nums;}
+  .yt-reveal{margin-top:14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:#000;}
+  .yt-reveal iframe{width:100%; height:100%;}
+  .stats{
+    display:flex; justify-content:space-around; margin-top:18px; padding:12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  }
+  .stats .item{text-align:center;}
+  .stats .num{font-size:20px; font-weight:700;}
+  .stats .lbl{font-size:12px; color:var(--muted); margin-top:2px;}
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    background:var(--accent); color:#08110e; padding:10px 22px; border-radius:20px;
+    font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99;
+  }
+  .toast.show{opacity:1;}
+  /* 猜題期間把 YT 播放器藏在畫面外（避免標題爆雷），結束後移入 .yt-reveal */
+  #yt-hide{position:fixed; left:-9999px; top:-9999px; width:320px; height:180px;}
+  .debug{
+    margin-top:18px; padding:12px; border:1px dashed var(--wrong); border-radius:10px;
+    font-size:13px; color:var(--muted);
+  }
+  .debug input, .debug select{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line);
+    border-radius:6px; padding:4px 8px; margin:2px;
+  }
+  footer{color:var(--muted); font-size:12px; text-align:center; margin-top:22px; line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>天天<span class="note">猜歌</span> 🎵</h1>
+    <div class="sub" id="day-label"></div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="game-area">
+    <div class="stage-info">
+      <span>第 <b id="stage-no">1</b> / 4 段</span>
+      <span>可聽 <b id="stage-sec">0.5</b> 秒</span>
+    </div>
+
+    <div class="player-box">
+      <button class="play-btn" id="play-btn" title="播放片段">▶</button>
+      <div class="bar-area">
+        <div class="bar">
+          <div class="unlocked" id="bar-unlocked"></div>
+          <div class="fill" id="bar-fill"></div>
+          <div class="mark" style="left:8.33%"></div>
+          <div class="mark" style="left:25%"></div>
+          <div class="mark" style="left:50%"></div>
+        </div>
+        <div class="bar-labels"><span>0s</span><span>6s</span></div>
+      </div>
+    </div>
+
+    <div class="history" id="history"></div>
+
+    <div class="guess-row">
+      <div class="suggest" id="suggest"></div>
+      <input class="guess-input" id="guess-input" placeholder="輸入歌名或歌手搜尋…" autocomplete="off">
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="skip-btn">跳過 ⏭（解鎖更長片段）</button>
+      <button class="btn primary" id="submit-btn">送出答案</button>
+    </div>
+  </div>
+
+  <div class="result" id="result" style="display:none"></div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="debug" id="debug" style="display:none"></div>
+
+  <footer>
+    每天 00:00 更新題目・三種模式每日各一題<br>
+    音源來自 YouTube 官方 MV，猜完即顯示原影片
+  </footer>
+</div>
+
+<div id="yt-hide"><div id="yt-player"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 遊戲設定 ================= */
+const STAGES = [0.5, 1.5, 3, 6];     // 各段累計可聽秒數
+const STARS  = [5, 3, 2, 1];         // 各段猜中得星
+const MAX_SEC = 6;
+const EPOCH = new Date(2026, 7, 19); // 第 1 天（2026-08-19）
+const MODES = [
+  { key:"oldies",  name:"老歌"  },
+  { key:"classic", name:"經典"  },
+  { key:"rap",     name:"饒舌"  },
+];
+
+/* ================= 歌曲庫 =================
+   videoId 為官方 MV；start 為片段起點秒數（可開 ?debug=1 調校）。
+   videoId 留空字串的歌不會被抽為題目，只作為自動完成選項。 */
+const SONG_BANK = {
+  oldies: [
+    { title:"吻別",   artist:"張學友", year:1993, videoId:"ZRCr3sqePzg", start:80 },
+    { title:"聽海",   artist:"張惠妹", year:1997, videoId:"mLk61pfiHQ0", start:85 },
+    { title:"紅豆",   artist:"王菲",   year:1998, videoId:"oIkG2iX0TTI", start:80 },
+    { title:"晴天",   artist:"周杰倫", year:2003, videoId:"DYptgVvkVLQ", start:118 },
+    { title:"海闊天空", artist:"Beyond", year:1993, videoId:"", start:60 },
+    { title:"月亮代表我的心", artist:"鄧麗君", year:1977, videoId:"", start:40 },
+    { title:"心太軟", artist:"任賢齊", year:1996, videoId:"", start:60 },
+    { title:"溫柔",   artist:"五月天", year:2000, videoId:"", start:80 },
+  ],
+  classic: [
+    { title:"青花瓷",       artist:"周杰倫", year:2007, videoId:"Z8Mqw0b9ADs", start:70 },
+    { title:"突然好想你",   artist:"五月天", year:2008, videoId:"GtDRcXtDg-4", start:80 },
+    { title:"小幸運",       artist:"田馥甄", year:2015, videoId:"_sQSXwdtxlY", start:110 },
+    { title:"披星戴月的想你", artist:"告五人", year:2018, videoId:"VpwAq7hiij0", start:65 },
+    { title:"演員",   artist:"薛之謙", year:2015, videoId:"", start:70 },
+    { title:"光年之外", artist:"鄧紫棋", year:2016, videoId:"", start:60 },
+    { title:"魚仔",   artist:"盧廣仲", year:2017, videoId:"", start:60 },
+    { title:"山海",   artist:"草東沒有派對", year:2016, videoId:"", start:80 },
+  ],
+  rap: [
+    { title:"我愛台妹",     artist:"MC HotDog 熱狗 feat. 張震嶽", year:2006, videoId:"ZQ8mn5fS5_M", start:45 },
+    { title:"癡情的男子漢", artist:"玖壹壹 feat. 睿兒",           year:2012, videoId:"UdnSKw0wI8I", start:60 },
+    { title:"幹大事",       artist:"頑童MJ116",                   year:2016, videoId:"COS0pHrCi0k", start:55 },
+    { title:"Without You",  artist:"高爾宣 OSN",                  year:2019, videoId:"HQDDlgGy2hg", start:50 },
+    { title:"差不多先生", artist:"MC HotDog 熱狗", year:2008, videoId:"", start:60 },
+    { title:"辣台妹",     artist:"頑童MJ116",      year:2015, videoId:"", start:50 },
+    { title:"打鐵",       artist:"玖壹壹",         year:2015, videoId:"", start:50 },
+  ],
+};
+
+/* 只出現在自動完成的干擾選項 */
+const DISTRACTORS = [
+  {title:"七里香",artist:"周杰倫"},{title:"稻香",artist:"周杰倫"},{title:"告白氣球",artist:"周杰倫"},
+  {title:"夜曲",artist:"周杰倫"},{title:"簡單愛",artist:"周杰倫"},{title:"江南",artist:"林俊傑"},
+  {title:"修煉愛情",artist:"林俊傑"},{title:"那些你很冒險的夢",artist:"林俊傑"},{title:"遇見",artist:"孫燕姿"},
+  {title:"天黑黑",artist:"孫燕姿"},{title:"綠光",artist:"孫燕姿"},{title:"童話",artist:"光良"},
+  {title:"隱形的翅膀",artist:"張韶涵"},{title:"歐若拉",artist:"張韶涵"},{title:"倒帶",artist:"蔡依林"},
+  {title:"日不落",artist:"蔡依林"},{title:"舞孃",artist:"蔡依林"},{title:"十年",artist:"陳奕迅"},
+  {title:"K歌之王",artist:"陳奕迅"},{title:"愛情轉移",artist:"陳奕迅"},{title:"浮誇",artist:"陳奕迅"},
+  {title:"知足",artist:"五月天"},{title:"倔強",artist:"五月天"},{title:"乾杯",artist:"五月天"},
+  {title:"小情歌",artist:"蘇打綠"},{title:"我好想你",artist:"蘇打綠"},{title:"泡沫",artist:"鄧紫棋"},
+  {title:"朋友",artist:"周華健"},{title:"忘情水",artist:"劉德華"},{title:"甜蜜蜜",artist:"鄧麗君"},
+  {title:"對面的女孩看過來",artist:"任賢齊"},{title:"刻在我心底的名字",artist:"盧廣仲"},
+  {title:"大風吹",artist:"草東沒有派對"},{title:"浪子回頭",artist:"茄子蛋"},{title:"浪流連",artist:"茄子蛋"},
+  {title:"愛人錯過",artist:"告五人"},{title:"唯一",artist:"告五人"},
+];
+
+/* ================= 工具 ================= */
+function todayStr(d = new Date()){
+  const p = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+function dayNum(){
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((now - EPOCH) / 864e5) + 1; // EPOCH 當天 = 第 1 天
+}
+function hashStr(s){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(arr, seed){
+  const a = arr.slice(), rnd = mulberry32(seed);
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function normalize(s){
+  return (s || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+function pickSong(mode, dn){
+  const pool = SONG_BANK[mode].filter(s => s.videoId);
+  if (!pool.length) return null;
+  const n = pool.length;
+  const idx0 = ((dn - 1) % n + n) % n;
+  const cycle = Math.floor((dn - 1) / n);
+  const perm = seededShuffle([...pool.keys()], hashStr(`${mode}:${cycle}`));
+  // 避免跨輪交界連兩天同一首（上輪最後一首 == 本輪第一首時，固定對調前兩位）
+  if (n > 1 && cycle > 0){
+    const prev = seededShuffle([...pool.keys()], hashStr(`${mode}:${cycle - 1}`));
+    if (prev[n - 1] === perm[0]) [perm[0], perm[1]] = [perm[1], perm[0]];
+  }
+  return pool[perm[idx0]];
+}
+
+/* ================= 儲存 ================= */
+const LS = {
+  stateKey: (mode) => `ttcg:v1:state:${mode}:${todayStr()}`,
+  statsKey: (mode) => `ttcg:v1:stats:${mode}`,
+  load(k, fb){ try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } },
+  save(k, v){ localStorage.setItem(k, JSON.stringify(v)); },
+};
+function freshState(){ return { stage:0, history:[], done:false, win:false, stars:0 }; }
+function freshStats(){ return { played:0, won:0, totalStars:0, streak:0, maxStreak:0, dist:[0,0,0,0,0,0], lastDate:"", lastWin:false }; }
+
+/* ================= YouTube 播放層 ================= */
+let ytPlayer = null, ytReady = false, ytError = false;
+let playTimer = null, playStartWall = 0, playingAllowed = 0;
+
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = function(){
+  const song = currentSong();
+  ytPlayer = new YT.Player("yt-player", {
+    width:320, height:180,
+    videoId: song ? song.videoId : "",
+    playerVars: { controls:0, disablekb:1, fs:0, rel:0, playsinline:1, modestbranding:1 },
+    events: {
+      onReady(){
+        ytReady = true;
+        // 玩家可能在 API 載入完成前就切換了模式，這裡重新對齊當前題目
+        const s = currentSong();
+        if (s) ytPlayer.cueVideoById({ videoId: s.videoId, startSeconds: s.start });
+        render();
+      },
+      onError(){ ytError = true; toast("影片載入失敗，可能已下架 😢"); render(); },
+      onStateChange(e){
+        if (e.data === YT.PlayerState.PLAYING && playingAllowed > 0){
+          playStartWall = Date.now();
+        }
+      },
+    },
+  });
+};
+
+function stopSnippet(){
+  if (playTimer){ clearInterval(playTimer); playTimer = null; }
+  playingAllowed = 0;
+  if (ytReady && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+  updateBar(0);
+  document.getElementById("play-btn").textContent = "▶";
+}
+function playSnippet(){
+  const song = currentSong();
+  if (!song || !ytReady){ toast("播放器載入中…"); return; }
+  if (playTimer){ stopSnippet(); return; }
+  const st = getState();
+  playingAllowed = STAGES[Math.min(st.stage, STAGES.length - 1)];
+  playStartWall = 0;
+  ytPlayer.seekTo(song.start, true);
+  ytPlayer.unMute && ytPlayer.unMute();
+  ytPlayer.playVideo();
+  document.getElementById("play-btn").textContent = "⏸";
+  playTimer = setInterval(() => {
+    const cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+    const elapsed = Math.max(0, cur - song.start);
+    updateBar(Math.min(elapsed, playingAllowed));
+    const wallOver = playStartWall && (Date.now() - playStartWall > playingAllowed * 1000 + 300);
+    if (elapsed >= playingAllowed || wallOver){
+      updateBar(playingAllowed);
+      stopSnippet();
+    }
+  }, 50);
+}
+function updateBar(sec){
+  document.getElementById("bar-fill").style.width = (Math.min(sec, MAX_SEC) / MAX_SEC * 100) + "%";
+}
+
+/* ================= 遊戲狀態 ================= */
+let currentMode = "oldies";
+const params = new URLSearchParams(location.search);
+const DEBUG = params.get("debug") === "1";
+const dayOffset = parseInt(params.get("day") || "0", 10) || 0;
+
+function effectiveDayNum(){ return dayNum() + (DEBUG ? dayOffset : 0); }
+function currentSong(){ return pickSong(currentMode, effectiveDayNum()); }
+function getState(){ return LS.load(LS.stateKey(currentMode), freshState()); }
+function setState(st){ LS.save(LS.stateKey(currentMode), st); }
+
+function allCandidates(){
+  const seen = new Set(), out = [];
+  for (const mode of Object.keys(SONG_BANK))
+    for (const s of SONG_BANK[mode]){
+      const k = normalize(s.title) + "|" + normalize(s.artist);
+      if (!seen.has(k)){ seen.add(k); out.push({title:s.title, artist:s.artist}); }
+    }
+  for (const d of DISTRACTORS){
+    const k = normalize(d.title) + "|" + normalize(d.artist);
+    if (!seen.has(k)){ seen.add(k); out.push(d); }
+  }
+  return out;
+}
+const CANDIDATES = allCandidates();
+
+function submitGuess(){
+  const input = document.getElementById("guess-input");
+  const text = input.value.trim();
+  if (!text) return;
+  const st = getState();
+  if (st.done) return;
+  const song = currentSong();
+  const correct = normalize(text) === normalize(song.title);
+  st.history.push({ text, type: correct ? "correct" : "wrong" });
+  input.value = "";
+  hideSuggest();
+  if (correct){
+    st.done = true; st.win = true; st.stars = STARS[st.stage];
+    finish(st);
+  } else {
+    st.stage++;
+    if (st.stage >= STAGES.length){ st.done = true; st.win = false; st.stars = 0; finish(st); }
+    else { setState(st); toast("不對喔，再聽長一點 🎧"); render(); }
+  }
+}
+function skipStage(){
+  const st = getState();
+  if (st.done) return;
+  st.history.push({ text:"（跳過）", type:"skip" });
+  st.stage++;
+  if (st.stage >= STAGES.length){ st.done = true; st.win = false; st.stars = 0; finish(st); }
+  else { setState(st); render(); }
+}
+function finish(st){
+  stopSnippet();
+  setState(st);
+  // 更新統計（每題只記一次：finish 只會被呼叫一次）
+  const stats = LS.load(LS.statsKey(currentMode), freshStats());
+  const yesterday = todayStr(new Date(Date.now() - 864e5));
+  stats.played++; stats.totalStars += st.stars; stats.dist[st.stars]++;
+  if (st.win){
+    stats.won++;
+    stats.streak = (stats.lastDate === yesterday && stats.lastWin) ? stats.streak + 1 : 1;
+    stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+  } else stats.streak = 0;
+  stats.lastDate = todayStr(); stats.lastWin = st.win;
+  LS.save(LS.statsKey(currentMode), stats);
+  render();
+}
+
+/* ================= 分享 ================= */
+function shareText(st){
+  const modeName = MODES.find(m => m.key === currentMode).name;
+  let squares = "";
+  for (let i = 0; i < STAGES.length; i++){
+    const h = st.history[i];
+    squares += !h ? "⬜" : h.type === "correct" ? "🟩" : h.type === "skip" ? "⬛" : "🟥";
+  }
+  const stars = st.stars > 0 ? " " + "⭐".repeat(st.stars) : " 💔";
+  return `天天猜歌 #${effectiveDayNum()} ${modeName}\n${squares}${stars}\nhttps://swaggyt1201.github.io/heardle-zh/`;
+}
+async function copyShare(){
+  const txt = shareText(getState());
+  try { await navigator.clipboard.writeText(txt); toast("已複製結果，快去分享！📋"); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove(); toast("已複製結果 📋");
+  }
+}
+
+/* ================= UI ================= */
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function renderTabs(){
+  const box = document.getElementById("tabs");
+  box.innerHTML = "";
+  for (const m of MODES){
+    const st = LS.load(LS.stateKey(m.key), freshState());
+    const div = document.createElement("div");
+    div.className = "tab" + (m.key === currentMode ? " active" : "");
+    div.innerHTML = m.name + (st.done ? ` <span class="done-mark">${st.win ? "✅" : "❌"}</span>` : "");
+    div.onclick = () => switchMode(m.key);
+    box.appendChild(div);
+  }
+}
+function switchMode(key){
+  if (key === currentMode) return;
+  stopSnippet();
+  currentMode = key;
+  const song = currentSong();
+  if (ytReady && song) ytPlayer.cueVideoById({ videoId: song.videoId, startSeconds: song.start });
+  render();
+}
+function renderHistory(st){
+  const box = document.getElementById("history");
+  box.innerHTML = "";
+  for (let i = 0; i < STAGES.length; i++){
+    const h = st.history[i];
+    const div = document.createElement("div");
+    div.className = "slot" + (h ? " " + h.type : "");
+    div.textContent = h
+      ? (h.type === "correct" ? "✅ " : h.type === "skip" ? "⏭ " : "❌ ") + h.text
+      : `第 ${i + 1} 段（${STAGES[i]} 秒・${STARS[i]} ⭐）`;
+    box.appendChild(div);
+  }
+}
+function renderResult(st){
+  const song = currentSong();
+  const box = document.getElementById("result");
+  const verdict = st.win
+    ? `第 ${st.history.length} 段猜中！`
+    : "可惜，沒猜中 😢";
+  box.innerHTML = `
+    <div class="verdict">${verdict}</div>
+    <div class="stars">${st.stars > 0 ? "⭐".repeat(st.stars) : "0 ⭐"}</div>
+    <div class="song">${song.title}</div>
+    <div class="meta">${song.artist}・${song.year} 年</div>
+    <div class="yt-reveal"><iframe
+      src="https://www.youtube.com/embed/${song.videoId}?start=${Math.max(0, song.start - 5)}"
+      title="${song.title}" frameborder="0"
+      allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="btn-row">
+      <button class="btn primary" id="share-btn">複製結果分享 📋</button>
+    </div>
+    <div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>`;
+  box.style.display = "";
+  document.getElementById("share-btn").onclick = copyShare;
+}
+function renderStats(){
+  const s = LS.load(LS.statsKey(currentMode), freshStats());
+  const avg = s.played ? (s.totalStars / s.played).toFixed(1) : "0.0";
+  document.getElementById("stats").innerHTML = `
+    <div class="item"><div class="num">${s.played}</div><div class="lbl">已玩題數</div></div>
+    <div class="item"><div class="num">${s.played ? Math.round(s.won / s.played * 100) : 0}%</div><div class="lbl">答對率</div></div>
+    <div class="item"><div class="num">${avg} ⭐</div><div class="lbl">平均星數</div></div>
+    <div class="item"><div class="num">${s.streak} 🔥</div><div class="lbl">連勝</div></div>`;
+}
+function renderDebug(){
+  if (!DEBUG) return;
+  const song = currentSong();
+  const box = document.getElementById("debug");
+  box.style.display = "";
+  box.innerHTML = `🔧 DEBUG — 今日答案：<b>${song ? song.title + "／" + song.artist : "（無可用歌曲）"}</b>
+    ・start=${song ? song.start : "-"}s・day #${effectiveDayNum()}<br>
+    換日測試：網址加 <code>&day=1</code>（偏移天數）；清除今日進度：
+    <button class="btn" style="flex:none;padding:4px 10px" id="dbg-clear">清除</button>`;
+  document.getElementById("dbg-clear").onclick = () => {
+    localStorage.removeItem(LS.stateKey(currentMode)); location.reload();
+  };
+}
+function render(){
+  const st = getState();
+  const song = currentSong();
+  renderTabs();
+  renderHistory(st);
+  renderStats();
+  renderDebug();
+  const gameArea = document.getElementById("game-area");
+  const resultBox = document.getElementById("result");
+  document.getElementById("day-label").textContent =
+    `${todayStr()}・第 ${effectiveDayNum()} 期`;
+  if (!song){
+    gameArea.style.display = "none"; resultBox.style.display = "";
+    resultBox.innerHTML = "此模式目前沒有可用歌曲（videoId 未填）";
+    return;
+  }
+  if (st.done){
+    gameArea.style.display = "none";
+    renderResult(st);
+    startCountdown();
+  } else {
+    gameArea.style.display = "";
+    resultBox.style.display = "none";
+    const stageIdx = Math.min(st.stage, STAGES.length - 1);
+    document.getElementById("stage-no").textContent = stageIdx + 1;
+    document.getElementById("stage-sec").textContent = STAGES[stageIdx];
+    document.getElementById("bar-unlocked").style.width = (STAGES[stageIdx] / MAX_SEC * 100) + "%";
+    document.getElementById("play-btn").disabled = !ytReady || ytError;
+  }
+}
+let countdownTimer = null;
+function startCountdown(){
+  if (countdownTimer) clearInterval(countdownTimer);
+  const tick = () => {
+    const el = document.getElementById("countdown");
+    if (!el) return;
+    const now = new Date();
+    const next = new Date(now); next.setHours(24, 0, 0, 0);
+    let s = Math.max(0, Math.floor((next - now) / 1000));
+    const p = n => String(n).padStart(2, "0");
+    el.textContent = `${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
+    if (s === 0) location.reload();
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
+/* ================= 自動完成 ================= */
+function hideSuggest(){ document.getElementById("suggest").style.display = "none"; }
+function showSuggest(q){
+  const box = document.getElementById("suggest");
+  const nq = normalize(q);
+  if (!nq){ hideSuggest(); return; }
+  const hits = CANDIDATES.filter(c =>
+    normalize(c.title).includes(nq) || normalize(c.artist).includes(nq)
+  ).slice(0, 8);
+  if (!hits.length){ hideSuggest(); return; }
+  box.innerHTML = "";
+  for (const h of hits){
+    const div = document.createElement("div");
+    div.innerHTML = `${h.title}<span class="artist">${h.artist}</span>`;
+    div.onmousedown = (e) => { // mousedown 早於 input blur
+      e.preventDefault();
+      document.getElementById("guess-input").value = h.title;
+      hideSuggest();
+    };
+    box.appendChild(div);
+  }
+  box.style.display = "block";
+}
+
+/* ================= 事件繫結 ================= */
+document.getElementById("play-btn").onclick = playSnippet;
+document.getElementById("submit-btn").onclick = submitGuess;
+document.getElementById("skip-btn").onclick = skipStage;
+const guessInput = document.getElementById("guess-input");
+guessInput.addEventListener("input", () => showSuggest(guessInput.value));
+guessInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing){ hideSuggest(); submitGuess(); }
+});
+guessInput.addEventListener("blur", () => setTimeout(hideSuggest, 120));
+
+render();
+</script>
+</body>
+</html>
