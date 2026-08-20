@@ -70,23 +70,30 @@
     background:none; border:1.5px solid var(--line); border-radius:20px;
     color:var(--muted); transition:all .15s ease;
   }
-  .filter-chip:hover{border-color:var(--muted); color:var(--ink);}
-  .filter-chip.active{background:var(--accent); border-color:var(--accent); color:#fff;}
-  .archive-days{
-    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
-    max-height:160px; overflow-y:auto;
+  .filter-chip:hover:not(:disabled){border-color:var(--muted); color:var(--ink);}
+  .filter-chip:disabled{opacity:.35; cursor:not-allowed;}
+  /* 月曆 */
+  .cal-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .cal-title{font-size:14px; font-weight:700; letter-spacing:2px; font-variant-numeric:tabular-nums;}
+  .cal-nav{background:none; border:none; color:var(--muted); font-size:17px; padding:4px 12px; border-radius:6px;}
+  .cal-nav:hover:not(:disabled){color:var(--ink);}
+  .cal-nav:disabled{opacity:.25; cursor:not-allowed;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
+  .cal-w{text-align:center; font-size:11px; color:var(--muted); padding:3px 0; letter-spacing:1px;}
+  .cal-cell{
+    aspect-ratio:1; border:1.5px solid transparent; border-radius:8px;
+    background:none; color:var(--ink); font-size:13.5px; font-weight:700;
+    font-variant-numeric:tabular-nums;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    transition:border-color .15s ease;
   }
-  .archive-empty{color:var(--muted); font-size:13px; padding:8px 0; text-align:center; letter-spacing:1px;}
-  .day-chip{
-    min-width:52px; padding:8px 10px; font-size:13.5px; font-weight:700;
-    font-variant-numeric:tabular-nums; letter-spacing:.5px;
-    background:var(--surface-2); border:1.5px solid var(--line); border-radius:8px;
-    color:var(--ink); transition:border-color .15s ease, transform .12s ease;
-  }
-  .day-chip:hover{border-color:var(--accent-bright); transform:translateY(-1px);}
-  .day-chip .st{font-size:11px; display:block; margin-top:2px; font-weight:500; color:var(--muted);}
-  .day-chip.done-win .st{color:var(--accent-bright);}
-  .day-chip.done-lose .st{color:var(--danger);}
+  .cal-cell.playable{border-color:var(--line); background:var(--surface-2); cursor:pointer;}
+  .cal-cell.playable:hover{border-color:var(--accent-bright);}
+  .cal-cell.off{color:#3d4046; cursor:default;}
+  .cal-cell.today{border-color:var(--accent);}
+  .cal-cell .st{font-size:9.5px; font-weight:500; color:var(--muted); letter-spacing:0;}
+  .cal-cell.win .st{color:var(--accent-bright);}
+  .cal-cell.lose .st{color:var(--danger);}
   .archive-banner{
     margin-top:6px; padding:10px 14px; border-radius:8px;
     background:var(--surface-2); border:1px solid var(--line);
@@ -774,7 +781,7 @@ function shareText(st){
   }
   const stars = st.stars > 0 ? " " + "⭐".repeat(st.stars) : " 💔";
   const tag = isToday() ? "" : "（回顧）";
-  return `天天猜歌 #${activeDay} ${modeName}${tag}\n${squares}${stars}\nhttps://swaggyt1201.github.io/heardle-zh/`;
+  return `天天猜歌 ${todayStr(dateForDay(activeDay))} ${modeName}${tag}\n${squares}${stars}\nhttps://swaggyt1201.github.io/heardle-zh/`;
 }
 async function copyShare(){
   const txt = shareText(getState());
@@ -817,7 +824,10 @@ function cueActive(){
 }
 /* ================= 回顧（Archive） ================= */
 let archiveOpen = false;
-let archiveFilter = "all";   // "all" | "unplayed"
+let calMonth = null;   // 月曆目前顯示的月份（當月 1 號的 Date）
+function dateForDay(d){ const t = new Date(EPOCH); t.setDate(t.getDate() + (d - 1)); return t; }
+function dayForDate(dt){ const a = new Date(dt); a.setHours(0,0,0,0); return Math.round((a - EPOCH) / 864e5) + 1; }
+function fmtMD(d){ const dt = dateForDay(d); return `${dt.getMonth() + 1}月${dt.getDate()}日`; }
 function goToDay(day){
   if (day === activeDay) return;
   stopSnippet();
@@ -836,7 +846,7 @@ function renderArchive(){
   // 回顧模式：顯示橫幅
   if (!isToday()){
     banner.style.display = "";
-    banner.innerHTML = `<span>回顧・第 ${activeDay} 期</span>
+    banner.innerHTML = `<span>回顧・${fmtMD(activeDay)}</span>
       <button class="back" id="back-today">回到今天 →</button>`;
     document.getElementById("back-today").onclick = () => goToDay(todayDay());
     panel.style.display = "none";
@@ -845,45 +855,66 @@ function renderArchive(){
   banner.style.display = "none";
   panel.style.display = archiveOpen ? "" : "none";
   if (!archiveOpen) return;
-  // 收集過往每一期的狀態，統計未玩數
-  const days = [];
-  for (let d = today - 1; d >= 1; d--)
-    days.push({ d, st: LS.load(LS.stateKey(currentMode, d), freshState()) });
-  const unplayed = days.filter(x => !x.st.done);
+  // 未玩統計（供隨機補玩）
+  const unplayed = [];
+  for (let d = 1; d < today; d++)
+    if (!LS.load(LS.stateKey(currentMode, d), freshState()).done) unplayed.push(d);
+  if (!calMonth){
+    const t = dateForDay(today);
+    calMonth = new Date(t.getFullYear(), t.getMonth(), 1);
+  }
   panel.innerHTML = "";
-  // 篩選列：全部／只看未玩＋隨機補玩
+  // 隨機補玩
   const filters = document.createElement("div");
   filters.className = "archive-filters";
-  filters.innerHTML = `
-    <button class="filter-chip${archiveFilter === "all" ? " active" : ""}" data-f="all">全部 ${days.length}</button>
-    <button class="filter-chip${archiveFilter === "unplayed" ? " active" : ""}" data-f="unplayed">未玩 ${unplayed.length}</button>
-    <button class="filter-chip" id="random-unplayed" ${unplayed.length ? "" : "disabled"}>隨機補玩一題</button>`;
-  filters.querySelectorAll("[data-f]").forEach(b =>
-    b.onclick = () => { archiveFilter = b.dataset.f; render(); });
+  filters.innerHTML = `<button class="filter-chip" id="random-unplayed" ${unplayed.length ? "" : "disabled"}>
+    隨機補玩一題（還有 ${unplayed.length} 天沒玩）</button>`;
   filters.querySelector("#random-unplayed").onclick = () => {
-    if (unplayed.length) goToDay(unplayed[Math.floor(Math.random() * unplayed.length)].d);
+    if (unplayed.length) goToDay(unplayed[Math.floor(Math.random() * unplayed.length)]);
   };
   panel.appendChild(filters);
-  // 期數清單
-  const list = document.createElement("div");
-  list.className = "archive-days";
-  const shown = archiveFilter === "unplayed" ? unplayed : days;
-  if (!shown.length){
-    list.innerHTML = `<div class="archive-empty">${archiveFilter === "unplayed" ? "過往題目都玩過了 🎉" : "還沒有過往題目"}</div>`;
-  }
-  for (const { d, st } of shown){
-    const chip = document.createElement("button");
-    let cls = "day-chip", status = "未玩";
-    if (st.done){
-      cls += st.win ? " done-win" : " done-lose";
-      status = st.win ? `${"★".repeat(st.stars)}` : "未猜中";
+  // 月曆
+  const y = calMonth.getFullYear(), mo = calMonth.getMonth();
+  const firstDayNum = dayForDate(new Date(y, mo, 1));
+  const canPrev = firstDayNum > 1; // 上個月還有第 1 天以後的日期才能翻
+  const head = document.createElement("div");
+  head.className = "cal-head";
+  head.innerHTML = `
+    <button class="cal-nav" id="cal-prev" ${canPrev ? "" : "disabled"} aria-label="上個月">‹</button>
+    <span class="cal-title">${y} 年 ${mo + 1} 月</span>
+    <button class="cal-nav" id="cal-next" ${dayForDate(new Date(y, mo + 1, 1)) <= today ? "" : "disabled"} aria-label="下個月">›</button>`;
+  head.querySelector("#cal-prev").onclick = () => { calMonth = new Date(y, mo - 1, 1); render(); };
+  head.querySelector("#cal-next").onclick = () => { calMonth = new Date(y, mo + 1, 1); render(); };
+  panel.appendChild(head);
+  const grid = document.createElement("div");
+  grid.className = "cal-grid";
+  for (const w of ["日","一","二","三","四","五","六"])
+    grid.insertAdjacentHTML("beforeend", `<div class="cal-w">${w}</div>`);
+  const startW = new Date(y, mo, 1).getDay();
+  for (let i = 0; i < startW; i++) grid.insertAdjacentHTML("beforeend", "<div></div>");
+  const daysInMonth = new Date(y, mo + 1, 0).getDate();
+  for (let date = 1; date <= daysInMonth; date++){
+    const d = firstDayNum + date - 1;
+    const cell = document.createElement("button");
+    let cls = "cal-cell", st = "";
+    if (d < 1 || d > today){
+      cls += " off";
+      cell.disabled = true;
+    } else if (d === today){
+      cls += " playable today"; st = "今天";
+      cell.onclick = () => { archiveOpen = false; goToDay(d); render(); };
+    } else {
+      const s = LS.load(LS.stateKey(currentMode, d), freshState());
+      cls += " playable";
+      if (s.done){ cls += s.win ? " win" : " lose"; st = s.win ? "★" + s.stars : "✗"; }
+      else st = "未玩";
+      cell.onclick = () => goToDay(d);
     }
-    chip.className = cls;
-    chip.innerHTML = `#${d}<span class="st">${status}</span>`;
-    chip.onclick = () => goToDay(d);
-    list.appendChild(chip);
+    cell.className = cls;
+    cell.innerHTML = `${date}${st ? `<span class="st">${st}</span>` : ""}`;
+    grid.appendChild(cell);
   }
-  panel.appendChild(list);
+  panel.appendChild(grid);
 }
 function renderHistory(st){
   const box = document.getElementById("history");
@@ -942,7 +973,7 @@ function renderResult(st){
     </div>
     ${isToday()
       ? `<div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>`
-      : `<div class="countdown">這是第 ${activeDay} 期的回顧</div>`}
+      : `<div class="countdown">這是 ${fmtMD(activeDay)} 的回顧</div>`}
     ${distChart(st.stars)}`;
   box.style.display = "";
   document.getElementById("share-btn").onclick = copyShare;
@@ -980,7 +1011,7 @@ function render(){
   const gameArea = document.getElementById("game-area");
   const resultBox = document.getElementById("result");
   document.getElementById("day-label").textContent =
-    isToday() ? `${todayStr()}・第 ${activeDay} 期` : `回顧模式・第 ${activeDay} 期`;
+    isToday() ? todayStr() : `回顧模式・${fmtMD(activeDay)}`;
   if (!song){
     gameArea.style.display = "none"; resultBox.style.display = "";
     resultBox.innerHTML = "此模式目前沒有可用歌曲（videoId 未填）";
