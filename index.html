@@ -63,9 +63,20 @@
   .archive-panel{
     background:var(--surface); border:1px solid var(--line); border-radius:10px;
     padding:12px; margin-top:4px;
-    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
-    max-height:190px; overflow-y:auto;
   }
+  .archive-filters{display:flex; gap:8px; justify-content:center; margin-bottom:10px;}
+  .filter-chip{
+    padding:6px 14px; font-size:12.5px; font-weight:700; letter-spacing:1px;
+    background:none; border:1.5px solid var(--line); border-radius:20px;
+    color:var(--muted); transition:all .15s ease;
+  }
+  .filter-chip:hover{border-color:var(--muted); color:var(--ink);}
+  .filter-chip.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .archive-days{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    max-height:160px; overflow-y:auto;
+  }
+  .archive-empty{color:var(--muted); font-size:13px; padding:8px 0; text-align:center; letter-spacing:1px;}
   .day-chip{
     min-width:52px; padding:8px 10px; font-size:13.5px; font-weight:700;
     font-variant-numeric:tabular-nums; letter-spacing:.5px;
@@ -806,6 +817,7 @@ function cueActive(){
 }
 /* ================= 回顧（Archive） ================= */
 let archiveOpen = false;
+let archiveFilter = "all";   // "all" | "unplayed"
 function goToDay(day){
   if (day === activeDay) return;
   stopSnippet();
@@ -833,9 +845,33 @@ function renderArchive(){
   banner.style.display = "none";
   panel.style.display = archiveOpen ? "" : "none";
   if (!archiveOpen) return;
+  // 收集過往每一期的狀態，統計未玩數
+  const days = [];
+  for (let d = today - 1; d >= 1; d--)
+    days.push({ d, st: LS.load(LS.stateKey(currentMode, d), freshState()) });
+  const unplayed = days.filter(x => !x.st.done);
   panel.innerHTML = "";
-  for (let d = today - 1; d >= 1; d--){
-    const st = LS.load(LS.stateKey(currentMode, d), freshState());
+  // 篩選列：全部／只看未玩＋隨機補玩
+  const filters = document.createElement("div");
+  filters.className = "archive-filters";
+  filters.innerHTML = `
+    <button class="filter-chip${archiveFilter === "all" ? " active" : ""}" data-f="all">全部 ${days.length}</button>
+    <button class="filter-chip${archiveFilter === "unplayed" ? " active" : ""}" data-f="unplayed">未玩 ${unplayed.length}</button>
+    <button class="filter-chip" id="random-unplayed" ${unplayed.length ? "" : "disabled"}>隨機補玩一題</button>`;
+  filters.querySelectorAll("[data-f]").forEach(b =>
+    b.onclick = () => { archiveFilter = b.dataset.f; render(); });
+  filters.querySelector("#random-unplayed").onclick = () => {
+    if (unplayed.length) goToDay(unplayed[Math.floor(Math.random() * unplayed.length)].d);
+  };
+  panel.appendChild(filters);
+  // 期數清單
+  const list = document.createElement("div");
+  list.className = "archive-days";
+  const shown = archiveFilter === "unplayed" ? unplayed : days;
+  if (!shown.length){
+    list.innerHTML = `<div class="archive-empty">${archiveFilter === "unplayed" ? "過往題目都玩過了 🎉" : "還沒有過往題目"}</div>`;
+  }
+  for (const { d, st } of shown){
     const chip = document.createElement("button");
     let cls = "day-chip", status = "未玩";
     if (st.done){
@@ -845,8 +881,9 @@ function renderArchive(){
     chip.className = cls;
     chip.innerHTML = `#${d}<span class="st">${status}</span>`;
     chip.onclick = () => goToDay(d);
-    panel.appendChild(chip);
+    list.appendChild(chip);
   }
+  panel.appendChild(list);
 }
 function renderHistory(st){
   const box = document.getElementById("history");
