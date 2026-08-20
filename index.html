@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0d">
-<meta property="og:title" content="天天猜歌 🎵">
+<meta property="og:title" content="天天猜歌">
 <meta property="og:description" content="每天三題中文猜歌：老歌／經典／饒舌。聽 0.5 秒就猜得出來嗎？">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=BIZ+UDPGothic:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <title>天天猜歌</title>
 <style>
   :root{
@@ -23,16 +23,19 @@
   body{
     background:radial-gradient(1100px 520px at 50% -8%, #17181d 0%, var(--bg) 60%) fixed var(--bg);
     color:var(--ink); min-height:100%;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    /* 內文：UD 新黑體（若裝置有裝）→ BIZ UDPGothic（森澤免費 UD 版）→ Noto Sans TC 補繁中字 */
+    font-family:"UD Shin Go","BIZ UDPGothic","Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
     display:flex; flex-direction:column; align-items:center;
-    font-synthesis-weight:none; text-rendering:optimizeLegibility;
+    text-rendering:optimizeLegibility;
   }
   button{touch-action:manipulation; font-family:inherit; cursor:pointer;}
   :focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px; border-radius:4px;}
   .wrap{width:100%; max-width:500px; padding:0 16px 56px;}
   header{ text-align:center; padding:20px 0 14px; border-bottom:1px solid var(--line-soft); }
   header h1{
-    font-size:29px; font-weight:900; letter-spacing:10px; text-indent:10px;
+    /* 標題：標楷體（Windows 內建）→ Mac 楷體 → LXGW 文楷 TC（網頁字型，手機也吃得到） */
+    font-family:"DFKai-SB","BiauKai","Kaiti TC","LXGW WenKai TC",serif;
+    font-size:31px; font-weight:700; letter-spacing:10px; text-indent:10px;
     background:linear-gradient(180deg, #ffffff 30%, #b9bdc4 100%);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
