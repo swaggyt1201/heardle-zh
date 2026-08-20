@@ -47,6 +47,43 @@
   .tab:hover{color:var(--ink);}
   .tab.active{color:var(--ink); border-bottom-color:var(--accent-bright);}
   .tab .done-mark{font-size:11px; vertical-align:1px;}
+  /* 回顧（Archive） */
+  .archive-bar{margin:-6px 0 14px;}
+  .archive-toggle{
+    width:100%; padding:9px 0; font-size:13px; font-weight:500; letter-spacing:1.5px;
+    background:none; border:none; color:var(--muted);
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    transition:color .18s ease;
+  }
+  .archive-toggle svg{width:14px; height:14px; fill:currentColor;}
+  .archive-toggle:hover{color:var(--ink);}
+  .archive-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:12px; margin-top:4px;
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    max-height:190px; overflow-y:auto;
+  }
+  .day-chip{
+    min-width:52px; padding:8px 10px; font-size:13.5px; font-weight:700;
+    font-variant-numeric:tabular-nums; letter-spacing:.5px;
+    background:var(--surface-2); border:1.5px solid var(--line); border-radius:8px;
+    color:var(--ink); transition:border-color .15s ease, transform .12s ease;
+  }
+  .day-chip:hover{border-color:var(--accent-bright); transform:translateY(-1px);}
+  .day-chip .st{font-size:11px; display:block; margin-top:2px; font-weight:500; color:var(--muted);}
+  .day-chip.done-win .st{color:var(--accent-bright);}
+  .day-chip.done-lose .st{color:var(--danger);}
+  .archive-banner{
+    margin-top:6px; padding:10px 14px; border-radius:8px;
+    background:var(--surface-2); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:14px; font-weight:700; letter-spacing:1px;
+  }
+  .archive-banner .back{
+    background:none; border:none; color:var(--accent-bright);
+    font-size:13.5px; font-weight:700; letter-spacing:1px; padding:4px 6px;
+  }
+  .archive-banner .back:hover{text-decoration:underline;}
   .stage-info{
     display:flex; justify-content:space-between; align-items:center;
     color:var(--muted); font-size:13.5px; margin:2px 2px 14px; letter-spacing:.5px;
@@ -218,6 +255,15 @@
 
   <div class="tabs" id="tabs"></div>
 
+  <div class="archive-bar">
+    <button class="archive-toggle" id="archive-btn" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+      回顧過往題目
+    </button>
+    <div class="archive-panel" id="archive-panel" style="display:none"></div>
+    <div class="archive-banner" id="archive-banner" style="display:none"></div>
+  </div>
+
   <div id="game-area">
     <div class="stage-info">
       <span>第 <b id="stage-no">1</b> / 4 段</span>
@@ -293,6 +339,73 @@ const SONG_BANK = {
     { title:"溫柔",   artist:"五月天", year:2000, videoId:"nWb_X3ZJQjw", start:95 },
     { title:"忘情水", artist:"劉德華", year:1994, videoId:"LlDz9vpIsl4", start:70 },
     { title:"朋友",   artist:"周華健", year:1997, videoId:"6lbPgfKK7m4", start:65 },
+    { title:"姊妹", artist:"張惠妹", year:1996, videoId:"OO60xtWjLRw", start:60 },
+    { title:"原來你什麼都不要", artist:"張惠妹", year:1996, videoId:"rT4FqOwn-rs", start:60 },
+    { title:"剪愛", artist:"張惠妹", year:1996, videoId:"ZH9k3643BH8", start:60 },
+    { title:"一千個傷心的理由", artist:"張學友", year:1995, videoId:"Yl9sIjmaZP8", start:60 },
+    { title:"祝福", artist:"張學友", year:1993, videoId:"R4qQpZ2PQ1c", start:60 },
+    { title:"我願意", artist:"王菲", year:1994, videoId:"4Ah5gsjXVgo", start:60 },
+    { title:"征服", artist:"那英", year:1998, videoId:"jrLil3-x_9Y", start:60 },
+    { title:"領悟", artist:"辛曉琪", year:1994, videoId:"RhfUGpEp9to", start:60 },
+    { title:"新不了情", artist:"萬芳", year:1994, videoId:"JBg21ECQe6Y", start:60 },
+    { title:"用心良苦", artist:"張宇", year:1993, videoId:"O211TLekHUc", start:60 },
+    { title:"挪威的森林", artist:"伍佰", year:1996, videoId:"gPpZJlE0Ca8", start:60 },
+    { title:"浪人情歌", artist:"伍佰", year:1994, videoId:"OPkqtboFFYI", start:60 },
+    { title:"突然的自我", artist:"伍佰", year:2003, videoId:"CT-P8-D8CC0", start:60 },
+    { title:"當", artist:"動力火車", year:1998, videoId:"q4aPDcZXjGg", start:60 },
+    { title:"愛", artist:"小虎隊", year:1991, videoId:"NG5zTvFIOW0", start:60 },
+    { title:"至少還有你", artist:"林憶蓮", year:2000, videoId:"pQlAWZLOpgo", start:60 },
+    { title:"陰天", artist:"莫文蔚", year:1999, videoId:"tYWufUugeUc", start:60 },
+    { title:"普通朋友", artist:"陶喆", year:1999, videoId:"3L3Me4JXVqE", start:60 },
+    { title:"愛很簡單", artist:"陶喆", year:1997, videoId:"s1nlIafxVYQ", start:60 },
+    { title:"唯一", artist:"王力宏", year:2001, videoId:"P7Qv4AV_StM", start:60 },
+    { title:"簡單愛", artist:"周杰倫", year:2001, videoId:"Y4xCVlyCvX4", start:60 },
+    { title:"安靜", artist:"周杰倫", year:2001, videoId:"1hI-7vj2FhE", start:60 },
+    { title:"龍捲風", artist:"周杰倫", year:2000, videoId:"RPWDeLqsN0g", start:60 },
+    { title:"開不了口", artist:"周杰倫", year:2001, videoId:"H7hpK6cm-6k", start:60 },
+    { title:"七里香", artist:"周杰倫", year:2004, videoId:"Bbp9ZaJD_eA", start:60 },
+    { title:"夜曲", artist:"周杰倫", year:2005, videoId:"6Q0Pd53mojY", start:60 },
+    { title:"說愛你", artist:"蔡依林", year:2004, videoId:"_Y_mlCbfn_Y", start:60 },
+    { title:"天黑黑", artist:"孫燕姿", year:2000, videoId:"zi8z6RPYGV0", start:60 },
+    { title:"綠光", artist:"孫燕姿", year:2002, videoId:"pztQtHvZkRc", start:60 },
+    { title:"遇見", artist:"孫燕姿", year:2003, videoId:"m4nu_F_9dWU", start:60 },
+    { title:"勇氣", artist:"梁靜茹", year:2000, videoId:"nDchQNPuA0k", start:60 },
+    { title:"分手快樂", artist:"梁靜茹", year:2002, videoId:"cr2Hmu99hhI", start:60 },
+    { title:"後來", artist:"劉若英", year:1999, videoId:"t0igPuDjYUE", start:60 },
+    { title:"很愛很愛你", artist:"劉若英", year:1998, videoId:"3znMCsScCxo", start:60 },
+    { title:"我是女生", artist:"徐懷鈺", year:1998, videoId:"wGqCROvjXrI", start:60 },
+    { title:"愛我別走", artist:"張震嶽", year:1997, videoId:"rESSeWOnTnQ", start:60 },
+    { title:"志明與春嬌", artist:"五月天", year:1999, videoId:"5VUUGZ1-nlY", start:60 },
+    { title:"擁抱", artist:"五月天", year:1999, videoId:"hEgc1mS0_Ms", start:60 },
+    { title:"倔強", artist:"五月天", year:2004, videoId:"R2s-H_crYkc", start:60 },
+    { title:"知足", artist:"五月天", year:2005, videoId:"_o0oeyCtoFA", start:60 },
+    { title:"戀愛ING", artist:"五月天", year:2005, videoId:"iSkRGgYSQfY", start:60 },
+    { title:"花心", artist:"周華健", year:1993, videoId:"IZ8-K3YPVN0", start:60 },
+    { title:"讓我歡喜讓我憂", artist:"周華健", year:1991, videoId:"vqTXMw9zdto", start:60 },
+    { title:"對面的女孩看過來", artist:"任賢齊", year:1998, videoId:"6aosRlnxg9I", start:60 },
+    { title:"傷心太平洋", artist:"任賢齊", year:1998, videoId:"nsHfeiGrFqo", start:60 },
+    { title:"有多少愛可以重來", artist:"迪克牛仔", year:2000, videoId:"lY0SJqEPEtM", start:60 },
+    { title:"童話", artist:"光良", year:2005, videoId:"bBcp_ljCBGU", start:60 },
+    { title:"回家", artist:"順子", year:1997, videoId:"LnCRFNbhJkw", start:60 },
+    { title:"淚海", artist:"許茹芸", year:1996, videoId:"NmikLTw19Mo", start:60 },
+    { title:"情非得已", artist:"庾澄慶", year:2001, videoId:"OedQozXSM2U", start:60 },
+    { title:"Superstar", artist:"S.H.E", year:2003, videoId:"gr5fNKK2FaA", start:60 },
+    { title:"最熟悉的陌生人", artist:"蕭亞軒", year:1999, videoId:"C5mI0TqrJ-4", start:60 },
+    { title:"我是一隻小小鳥", artist:"趙傳", year:1990, videoId:"17iWY_etdi4", start:60 },
+    { title:"水手", artist:"鄭智化", year:1992, videoId:"P1JUS4emI2s", start:60 },
+    { title:"認錯", artist:"優客李林", year:1991, videoId:"STn-xzn1634", start:60 },
+    { title:"甜蜜蜜", artist:"鄧麗君", year:1979, videoId:"5eF8oOWtsk4", start:60 },
+    { title:"夢醒時分", artist:"陳淑樺", year:1989, videoId:"HN-Ze9vs6y0", start:60 },
+    { title:"小薇", artist:"黃品源", year:2000, videoId:"Yxy3Rjbhmlw", start:60 },
+    { title:"你怎麼捨得我難過", artist:"黃品源", year:1990, videoId:"oMDj9L44LZM", start:60 },
+    { title:"鴨子", artist:"蘇慧倫", year:1996, videoId:"d2T_Vy29fF0", start:60 },
+    { title:"他一定很愛你", artist:"阿杜", year:2002, videoId:"ZUm48lPJPLc", start:60 },
+    { title:"黃昏", artist:"周傳雄", year:2000, videoId:"6ca_YHZvzls", start:60 },
+    { title:"死了都要愛", artist:"信樂團", year:2002, videoId:"p-ehKBc9p9k", start:60 },
+    { title:"我們的愛", artist:"F.I.R.飛兒樂團", year:2004, videoId:"88D2-J_pk7A", start:60 },
+    { title:"Lydia", artist:"F.I.R.飛兒樂團", year:2004, videoId:"ZOHsd6Zk7DM", start:60 },
+    { title:"愛你", artist:"王心凌", year:2004, videoId:"NAODcPQcy9U", start:60 },
+    { title:"江南", artist:"林俊傑", year:2004, videoId:"G97_rOdHcnY", start:60 },
   ],
   classic: [
     { title:"青花瓷",       artist:"周杰倫", year:2007, videoId:"Z8Mqw0b9ADs", start:70 },
@@ -307,6 +420,62 @@ const SONG_BANK = {
     { title:"日不落", artist:"蔡依林", year:2007, videoId:"1GA8z-Wliew", start:52 },
     { title:"浪子回頭", artist:"茄子蛋", year:2017, videoId:"x3bDhtuC5yk", start:85 },
     { title:"刻在我心底的名字", artist:"盧廣仲", year:2020, videoId:"m78lJuzftcc", start:70 },
+    { title:"告白氣球", artist:"周杰倫", year:2016, videoId:"bu7nU9Mhpyo", start:60 },
+    { title:"稻香", artist:"周杰倫", year:2008, videoId:"sHD_z90ZKV0", start:60 },
+    { title:"說好不哭", artist:"周杰倫", year:2019, videoId:"HK7SPnGSxLM", start:60 },
+    { title:"等你下課", artist:"周杰倫", year:2018, videoId:"QQucPUfXUQQ", start:60 },
+    { title:"Mojito", artist:"周杰倫", year:2020, videoId:"-biOGdYiF-I", start:60 },
+    { title:"修煉愛情", artist:"林俊傑", year:2013, videoId:"LWV-f6dMN3Q", start:60 },
+    { title:"那些你很冒險的夢", artist:"林俊傑", year:2011, videoId:"iE0l8Tx62DE", start:60 },
+    { title:"不為誰而作的歌", artist:"林俊傑", year:2015, videoId:"gd38-X3HpbM", start:60 },
+    { title:"可惜沒如果", artist:"林俊傑", year:2015, videoId:"vsBf_0gDxSM", start:60 },
+    { title:"魔鬼中的天使", artist:"田馥甄", year:2011, videoId:"na_xv5iFt2Y", start:60 },
+    { title:"你就不要想起我", artist:"田馥甄", year:2013, videoId:"GsKbnsUN2RE", start:60 },
+    { title:"我好想你", artist:"蘇打綠", year:2013, videoId:"Zs8TRQ4PTYk", start:60 },
+    { title:"無與倫比的美麗", artist:"蘇打綠", year:2007, videoId:"NA4otP-v6iI", start:60 },
+    { title:"乾杯", artist:"五月天", year:2011, videoId:"qX2GsMj7154", start:60 },
+    { title:"後來的我們", artist:"五月天", year:2016, videoId:"pd3eV-SG23E", start:60 },
+    { title:"你不是真正的快樂", artist:"五月天", year:2008, videoId:"hr8jWDyb1jg", start:60 },
+    { title:"傷心的人別聽慢歌", artist:"五月天", year:2013, videoId:"xWTiOqJqkk0", start:60 },
+    { title:"身騎白馬", artist:"徐佳瑩", year:2009, videoId:"VzXOT26_Da8", start:60 },
+    { title:"失落沙洲", artist:"徐佳瑩", year:2009, videoId:"Ie1KcGvBN_k", start:60 },
+    { title:"雨愛", artist:"楊丞琳", year:2010, videoId:"oec9R5ypf-o", start:60 },
+    { title:"王妃", artist:"蕭敬騰", year:2009, videoId:"qnDlH_S4Fak", start:60 },
+    { title:"說謊", artist:"林宥嘉", year:2009, videoId:"ftfJRzW0MPo", start:60 },
+    { title:"成全", artist:"林宥嘉", year:2016, videoId:"JfnQ8qtcDyQ", start:60 },
+    { title:"泡沫", artist:"鄧紫棋", year:2012, videoId:"mGeiABBB5f8", start:60 },
+    { title:"倒數", artist:"鄧紫棋", year:2018, videoId:"ma7r2HGqwXs", start:60 },
+    { title:"來自天堂的魔鬼", artist:"鄧紫棋", year:2015, videoId:"FWtbGkpdoP4", start:60 },
+    { title:"以後別做朋友", artist:"周興哲", year:2015, videoId:"Ew4VvF0DPMc", start:60 },
+    { title:"怎麼了", artist:"周興哲", year:2018, videoId:"Y2ge3KrdeWs", start:60 },
+    { title:"如果可以", artist:"韋禮安", year:2021, videoId:"8MG--WuNW1Y", start:60 },
+    { title:"是什麼讓我遇見這樣的你", artist:"白安", year:2012, videoId:"aVmZpcrQBU4", start:60 },
+    { title:"命運", artist:"家家", year:2013, videoId:"LWmVK8K2QhM", start:60 },
+    { title:"路過人間", artist:"郁可唯", year:2019, videoId:"FMl7GEaYwAE", start:60 },
+    { title:"愛人錯過", artist:"告五人", year:2019, videoId:"6D79CYTxvOM", start:60 },
+    { title:"唯一", artist:"告五人", year:2020, videoId:"vxucCfcMFCk", start:60 },
+    { title:"浪流連", artist:"茄子蛋", year:2019, videoId:"3Y0Ut5ozaKs", start:60 },
+    { title:"大風吹", artist:"草東沒有派對", year:2016, videoId:"HqmpIQ9l-uA", start:60 },
+    { title:"爛泥", artist:"草東沒有派對", year:2016, videoId:"r5z0Ob--230", start:60 },
+    { title:"我還年輕 我還年輕", artist:"老王樂隊", year:2017, videoId:"oCQnAxrkTUc", start:60 },
+    { title:"捲菸", artist:"美秀集團", year:2018, videoId:"S4JLJVVjevI", start:60 },
+    { title:"玫瑰少年", artist:"蔡依林", year:2018, videoId:"feOq6MWeUXA", start:60 },
+    { title:"大藝術家", artist:"蔡依林", year:2012, videoId:"bWx-vtCSg0w", start:60 },
+    { title:"給我一個理由忘記", artist:"A-Lin", year:2011, videoId:"F5FlN-NBGo8", start:60 },
+    { title:"有一種悲傷", artist:"A-Lin", year:2018, videoId:"BRcudpJzy1I", start:60 },
+    { title:"洋蔥", artist:"楊宗緯", year:2007, videoId:"78NED_I0lU0", start:60 },
+    { title:"背叛", artist:"曹格", year:2006, videoId:"IrxSeakUkMs", start:60 },
+    { title:"猜不透", artist:"丁噹", year:2008, videoId:"n7A0KaEMmqc", start:60 },
+    { title:"早安晨之美", artist:"盧廣仲", year:2008, videoId:"jAlWCr5cIjE", start:60 },
+    { title:"大人中", artist:"盧廣仲", year:2014, videoId:"Q0W--O7aWBg", start:60 },
+    { title:"模特", artist:"李榮浩", year:2013, videoId:"7LBUcOVmD6A", start:60 },
+    { title:"年少有為", artist:"李榮浩", year:2018, videoId:"Dnj5Tcpev0Q", start:60 },
+    { title:"醜八怪", artist:"薛之謙", year:2013, videoId:"mCdi-W2R_AY", start:60 },
+    { title:"消愁", artist:"毛不易", year:2017, videoId:"9C3Nd5dRin8", start:60 },
+    { title:"成都", artist:"趙雷", year:2016, videoId:"EPyFeQcDSUY", start:60 },
+    { title:"平凡之路", artist:"朴樹", year:2014, videoId:"ecTSlaNM0Z0", start:60 },
+    { title:"夜空中最亮的星", artist:"逃跑計劃", year:2011, videoId:"xHq5eUR588w", start:60 },
+    { title:"想見你想見你想見你", artist:"八三夭", year:2019, videoId:"4iRupuNet3Q", start:60 },
   ],
   rap: [
     { title:"我愛台妹",     artist:"MC HotDog 熱狗 feat. 張震嶽", year:2006, videoId:"ZQ8mn5fS5_M", start:45 },
@@ -318,6 +487,47 @@ const SONG_BANK = {
     { title:"打鐵",       artist:"玖壹壹",         year:2012, videoId:"EZkW_75NK0c", start:40 },
     { title:"FLY OUT",    artist:"兄弟本色 G.U.T.S", year:2016, videoId:"-sM8SynMM5I", start:60 },
     { title:"來個蹦蹦",   artist:"玖壹壹 feat. Ella", year:2019, videoId:"R2V9sHAlLuQ", start:48 },
+    { title:"2030", artist:"頑童MJ116", year:2016, videoId:"MHMjzUfYeFs", start:60 },
+    { title:"少年董", artist:"頑童MJ116", year:2017, videoId:"fIXTRr22_II", start:60 },
+    { title:"走跳", artist:"頑童MJ116", year:2016, videoId:"aTf_9o-Vnkg", start:60 },
+    { title:"SPOTLIGHT", artist:"頑童MJ116", year:2018, videoId:"hDj47GTTjpQ", start:60 },
+    { title:"It's About Time", artist:"頑童MJ116", year:2019, videoId:"7XgSB5oOUFk", start:60 },
+    { title:"貧民百萬歌星", artist:"MC HotDog 熱狗 feat. 張震嶽", year:2012, videoId:"e87RsA9Y5lI", start:60 },
+    { title:"離開", artist:"MC HotDog 熱狗 feat. 張震嶽", year:2006, videoId:"NEK43tVhWMY", start:60 },
+    { title:"輕熟女27", artist:"MC HotDog 熱狗", year:2012, videoId:"BMCGpXT69vQ", start:60 },
+    { title:"髒藝術家", artist:"MC HotDog 熱狗", year:2016, videoId:"Pk4N2X_M09k", start:60 },
+    { title:"嘻哈庄腳情", artist:"玖壹壹", year:2015, videoId:"JvkqZrYJUe8", start:60 },
+    { title:"下輩子", artist:"玖壹壹", year:2018, videoId:"f2u9F-IT9wY", start:60 },
+    { title:"明天再擱來", artist:"玖壹壹", year:2016, videoId:"D3cLm-AuMU0", start:60 },
+    { title:"歪國人", artist:"玖壹壹", year:2016, videoId:"kkc797WQfs0", start:60 },
+    { title:"9453", artist:"玖壹壹", year:2015, videoId:"6P8_hBRYxjw", start:60 },
+    { title:"BROMAN", artist:"玖壹壹", year:2020, videoId:"niTLq6CJAFk", start:60 },
+    { title:"癡人說夢", artist:"玖壹壹", year:2018, videoId:"KKbdUiBeYGU", start:60 },
+    { title:"最後的歹勢", artist:"玖壹壹", year:2019, videoId:"Betj_SwYX4s", start:60 },
+    { title:"當我沒愛過", artist:"玖壹壹", year:2018, videoId:"SiY1BWr8Uv8", start:60 },
+    { title:"LOCAL", artist:"玖壹壹", year:2017, videoId:"YB7rz_2R2rs", start:60 },
+    { title:"一生只督妳一人", artist:"玖壹壹", year:2017, videoId:"asI8GXXoh7M", start:60 },
+    { title:"男子漢的浪漫", artist:"玖壹壹", year:2021, videoId:"imksLPHX1ZM", start:60 },
+    { title:"迷途羔羊", artist:"兄弟本色", year:2016, videoId:"fma8xxecY38", start:60 },
+    { title:"Good Evening", artist:"高爾宣 OSN", year:2020, videoId:"gtnD1o1l8ZU", start:60 },
+    { title:"史詩", artist:"蛋堡", year:2009, videoId:"Q9uTyjJQ0VU", start:60 },
+    { title:"過程", artist:"蛋堡", year:2011, videoId:"po4I3zEsqSc", start:60 },
+    { title:"關於小熊", artist:"蛋堡", year:2013, videoId:"7gCtkT1A1tA", start:60 },
+    { title:"踩腳踏車", artist:"蛋堡", year:2011, videoId:"gW9TBojWOQE", start:60 },
+    { title:"陪妳過假日", artist:"Leo王 feat. 9m88", year:2018, videoId:"DS89Vb07C-U", start:60 },
+    { title:"快樂的甘蔗人", artist:"Leo王", year:2018, videoId:"V_VpmWmlRS0", start:60 },
+    { title:"打破他", artist:"葛仲珊 feat. 瘦子E.SO", year:2016, videoId:"JdAxA59WTz8", start:60 },
+    { title:"甩一甩", artist:"葛仲珊 feat. 比莉", year:2015, videoId:"3Qk6j8w4yHU", start:60 },
+    { title:"Made In China", artist:"Higher Brothers", year:2017, videoId:"kx_FjsAbVT4", start:60 },
+    { title:"WeChat", artist:"Higher Brothers", year:2017, videoId:"LsQCNtCH2sc", start:60 },
+    { title:"兇手不只一個", artist:"小人", year:2013, videoId:"f1DAlpfC4Gg", start:60 },
+    { title:"Change", artist:"瘦子E.SO", year:2021, videoId:"HTRQ0n4yjfs", start:60 },
+    { title:"B.O.", artist:"ØZI feat. 9m88", year:2018, videoId:"MHKnSFlDBLQ", start:60 },
+    { title:"我好壞", artist:"屁孩Ryan", year:2020, videoId:"GZ-cYuAadvA", start:60 },
+    { title:"快樂崇拜", artist:"潘瑋柏 feat. 張韶涵", year:2004, videoId:"p3CBaikDft0", start:60 },
+    { title:"不得不愛", artist:"潘瑋柏 feat. 弦子", year:2005, videoId:"wuwbok3wlGE", start:60 },
+    { title:"雙截棍", artist:"周杰倫", year:2001, videoId:"OR-0wptI_u0", start:60 },
+    { title:"以父之名", artist:"周杰倫", year:2003, videoId:"9q7JOQfcJQM", start:60 },
   ],
 };
 
@@ -386,7 +596,7 @@ function pickSong(mode, dn){
 
 /* ================= 儲存 ================= */
 const LS = {
-  stateKey: (mode) => `ttcg:v1:state:${mode}:${todayStr()}`,
+  stateKey: (mode, day) => `ttcg:v2:state:${mode}:d${day}`,
   statsKey: (mode) => `ttcg:v1:stats:${mode}`,
   load(k, fb){ try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } },
   save(k, v){ localStorage.setItem(k, JSON.stringify(v)); },
@@ -470,10 +680,12 @@ const params = new URLSearchParams(location.search);
 const DEBUG = params.get("debug") === "1";
 const dayOffset = parseInt(params.get("day") || "0", 10) || 0;
 
-function effectiveDayNum(){ return dayNum() + (DEBUG ? dayOffset : 0); }
-function currentSong(){ return pickSong(currentMode, effectiveDayNum()); }
-function getState(){ return LS.load(LS.stateKey(currentMode), freshState()); }
-function setState(st){ LS.save(LS.stateKey(currentMode), st); }
+function todayDay(){ return dayNum() + (DEBUG ? dayOffset : 0); }
+let activeDay = todayDay();            // 目前遊玩的期數（回顧模式會小於今天）
+function isToday(){ return activeDay === todayDay(); }
+function currentSong(){ return pickSong(currentMode, activeDay); }
+function getState(){ return LS.load(LS.stateKey(currentMode, activeDay), freshState()); }
+function setState(st){ LS.save(LS.stateKey(currentMode, activeDay), st); }
 
 function allCandidates(){
   const seen = new Set(), out = [];
@@ -523,14 +735,17 @@ function finish(st){
   setState(st);
   // 更新統計（每題只記一次：finish 只會被呼叫一次）
   const stats = LS.load(LS.statsKey(currentMode), freshStats());
-  const yesterday = todayStr(new Date(Date.now() - 864e5));
   stats.played++; stats.totalStars += st.stars; stats.dist[st.stars]++;
-  if (st.win){
-    stats.won++;
-    stats.streak = (stats.lastDate === yesterday && stats.lastWin) ? stats.streak + 1 : 1;
-    stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
-  } else stats.streak = 0;
-  stats.lastDate = todayStr(); stats.lastWin = st.win;
+  if (st.win) stats.won++;
+  // 連勝只計「當日題目」；回顧舊題不影響 streak
+  if (isToday()){
+    const yesterday = todayStr(new Date(Date.now() - 864e5));
+    if (st.win){
+      stats.streak = (stats.lastDate === yesterday && stats.lastWin) ? stats.streak + 1 : 1;
+      stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+    } else stats.streak = 0;
+    stats.lastDate = todayStr(); stats.lastWin = st.win;
+  }
   LS.save(LS.statsKey(currentMode), stats);
   render();
 }
@@ -544,7 +759,8 @@ function shareText(st){
     squares += !h ? "⬜" : h.type === "correct" ? "🟩" : h.type === "skip" ? "⬛" : "🟥";
   }
   const stars = st.stars > 0 ? " " + "⭐".repeat(st.stars) : " 💔";
-  return `天天猜歌 #${effectiveDayNum()} ${modeName}\n${squares}${stars}\nhttps://swaggyt1201.github.io/heardle-zh/`;
+  const tag = isToday() ? "" : "（回顧）";
+  return `天天猜歌 #${activeDay} ${modeName}${tag}\n${squares}${stars}\nhttps://swaggyt1201.github.io/heardle-zh/`;
 }
 async function copyShare(){
   const txt = shareText(getState());
@@ -566,7 +782,7 @@ function renderTabs(){
   const box = document.getElementById("tabs");
   box.innerHTML = "";
   for (const m of MODES){
-    const st = LS.load(LS.stateKey(m.key), freshState());
+    const st = LS.load(LS.stateKey(m.key, activeDay), freshState());
     const div = document.createElement("div");
     div.className = "tab" + (m.key === currentMode ? " active" : "");
     div.innerHTML = m.name + (st.done ? ` <span class="done-mark">${st.win ? "✅" : "❌"}</span>` : "");
@@ -578,9 +794,56 @@ function switchMode(key){
   if (key === currentMode) return;
   stopSnippet();
   currentMode = key;
+  cueActive();
+  render();
+}
+function cueActive(){
   const song = currentSong();
   if (ytReady && song) ytPlayer.cueVideoById({ videoId: song.videoId, startSeconds: song.start });
+}
+/* ================= 回顧（Archive） ================= */
+let archiveOpen = false;
+function goToDay(day){
+  if (day === activeDay) return;
+  stopSnippet();
+  activeDay = day;
+  archiveOpen = false;
+  cueActive();
   render();
+}
+function renderArchive(){
+  const btn = document.getElementById("archive-btn");
+  const panel = document.getElementById("archive-panel");
+  const banner = document.getElementById("archive-banner");
+  const today = todayDay();
+  btn.style.display = (today <= 1 || !isToday()) ? "none" : "";
+  btn.setAttribute("aria-expanded", archiveOpen);
+  // 回顧模式：顯示橫幅
+  if (!isToday()){
+    banner.style.display = "";
+    banner.innerHTML = `<span>回顧・第 ${activeDay} 期</span>
+      <button class="back" id="back-today">回到今天 →</button>`;
+    document.getElementById("back-today").onclick = () => goToDay(todayDay());
+    panel.style.display = "none";
+    return;
+  }
+  banner.style.display = "none";
+  panel.style.display = archiveOpen ? "" : "none";
+  if (!archiveOpen) return;
+  panel.innerHTML = "";
+  for (let d = today - 1; d >= 1; d--){
+    const st = LS.load(LS.stateKey(currentMode, d), freshState());
+    const chip = document.createElement("button");
+    let cls = "day-chip", status = "未玩";
+    if (st.done){
+      cls += st.win ? " done-win" : " done-lose";
+      status = st.win ? `${"★".repeat(st.stars)}` : "未猜中";
+    }
+    chip.className = cls;
+    chip.innerHTML = `#${d}<span class="st">${status}</span>`;
+    chip.onclick = () => goToDay(d);
+    panel.appendChild(chip);
+  }
 }
 function renderHistory(st){
   const box = document.getElementById("history");
@@ -637,7 +900,9 @@ function renderResult(st){
     <div class="btn-row">
       <button class="btn primary" id="share-btn"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>複製結果分享</button>
     </div>
-    <div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>
+    ${isToday()
+      ? `<div class="countdown">下一題：<b id="countdown">--:--:--</b> 後</div>`
+      : `<div class="countdown">這是第 ${activeDay} 期的回顧</div>`}
     ${distChart(st.stars)}`;
   box.style.display = "";
   document.getElementById("share-btn").onclick = copyShare;
@@ -657,24 +922,25 @@ function renderDebug(){
   const box = document.getElementById("debug");
   box.style.display = "";
   box.innerHTML = `🔧 DEBUG — 今日答案：<b>${song ? song.title + "／" + song.artist : "（無可用歌曲）"}</b>
-    ・start=${song ? song.start : "-"}s・day #${effectiveDayNum()}<br>
+    ・start=${song ? song.start : "-"}s・day #${activeDay}<br>
     換日測試：網址加 <code>&day=1</code>（偏移天數）；清除今日進度：
     <button id="dbg-clear">清除</button>`;
   document.getElementById("dbg-clear").onclick = () => {
-    localStorage.removeItem(LS.stateKey(currentMode)); location.reload();
+    localStorage.removeItem(LS.stateKey(currentMode, activeDay)); location.reload();
   };
 }
 function render(){
   const st = getState();
   const song = currentSong();
   renderTabs();
+  renderArchive();
   renderHistory(st);
   renderStats();
   renderDebug();
   const gameArea = document.getElementById("game-area");
   const resultBox = document.getElementById("result");
   document.getElementById("day-label").textContent =
-    `${todayStr()}・第 ${effectiveDayNum()} 期`;
+    isToday() ? `${todayStr()}・第 ${activeDay} 期` : `回顧模式・第 ${activeDay} 期`;
   if (!song){
     gameArea.style.display = "none"; resultBox.style.display = "";
     resultBox.innerHTML = "此模式目前沒有可用歌曲（videoId 未填）";
@@ -683,7 +949,7 @@ function render(){
   if (st.done){
     gameArea.style.display = "none";
     renderResult(st);
-    startCountdown();
+    if (isToday()) startCountdown();
   } else {
     gameArea.style.display = "";
     resultBox.style.display = "none";
@@ -738,6 +1004,7 @@ function showSuggest(q){
 /* ================= 事件繫結 ================= */
 setPlayBtn(false);
 document.getElementById("play-btn").onclick = playSnippet;
+document.getElementById("archive-btn").onclick = () => { archiveOpen = !archiveOpen; render(); };
 document.getElementById("submit-btn").onclick = submitGuess;
 document.getElementById("skip-btn").onclick = skipStage;
 const guessInput = document.getElementById("guess-input");
