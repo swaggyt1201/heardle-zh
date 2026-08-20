@@ -1,0 +1,215 @@
+# 天天猜歌・完整歌單
+
+
+## 老歌（2006 以前） — 77 首
+
+| # | 歌名 | 歌手 | 年份 | 片段起點 | MV |
+|---|---|---|---|---|---|
+| 1 | 月亮代表我的心 | 鄧麗君 | 1977 | 20s | [▶](https://www.youtube.com/watch?v=5VpogemINLw) |
+| 2 | 甜蜜蜜 | 鄧麗君 | 1979 | 60s | [▶](https://www.youtube.com/watch?v=5eF8oOWtsk4) |
+| 3 | 夢醒時分 | 陳淑樺 | 1989 | 60s | [▶](https://www.youtube.com/watch?v=HN-Ze9vs6y0) |
+| 4 | 我是一隻小小鳥 | 趙傳 | 1990 | 60s | [▶](https://www.youtube.com/watch?v=17iWY_etdi4) |
+| 5 | 你怎麼捨得我難過 | 黃品源 | 1990 | 60s | [▶](https://www.youtube.com/watch?v=oMDj9L44LZM) |
+| 6 | 認錯 | 優客李林 | 1991 | 60s | [▶](https://www.youtube.com/watch?v=STn-xzn1634) |
+| 7 | 讓我歡喜讓我憂 | 周華健 | 1991 | 60s | [▶](https://www.youtube.com/watch?v=vqTXMw9zdto) |
+| 8 | 愛 | 小虎隊 | 1991 | 60s | [▶](https://www.youtube.com/watch?v=NG5zTvFIOW0) |
+| 9 | 水手 | 鄭智化 | 1992 | 60s | [▶](https://www.youtube.com/watch?v=P1JUS4emI2s) |
+| 10 | 海闊天空 | Beyond | 1993 | 73s | [▶](https://www.youtube.com/watch?v=V4GUy2EHMMs) |
+| 11 | 花心 | 周華健 | 1993 | 60s | [▶](https://www.youtube.com/watch?v=IZ8-K3YPVN0) |
+| 12 | 吻別 | 張學友 | 1993 | 80s | [▶](https://www.youtube.com/watch?v=ZRCr3sqePzg) |
+| 13 | 祝福 | 張學友 | 1993 | 60s | [▶](https://www.youtube.com/watch?v=R4qQpZ2PQ1c) |
+| 14 | 用心良苦 | 張宇 | 1993 | 60s | [▶](https://www.youtube.com/watch?v=O211TLekHUc) |
+| 15 | 浪人情歌 | 伍佰 | 1994 | 60s | [▶](https://www.youtube.com/watch?v=OPkqtboFFYI) |
+| 16 | 忘情水 | 劉德華 | 1994 | 70s | [▶](https://www.youtube.com/watch?v=LlDz9vpIsl4) |
+| 17 | 我願意 | 王菲 | 1994 | 60s | [▶](https://www.youtube.com/watch?v=4Ah5gsjXVgo) |
+| 18 | 新不了情 | 萬芳 | 1994 | 60s | [▶](https://www.youtube.com/watch?v=JBg21ECQe6Y) |
+| 19 | 領悟 | 辛曉琪 | 1994 | 60s | [▶](https://www.youtube.com/watch?v=RhfUGpEp9to) |
+| 20 | 一千個傷心的理由 | 張學友 | 1995 | 60s | [▶](https://www.youtube.com/watch?v=Yl9sIjmaZP8) |
+| 21 | 心太軟 | 任賢齊 | 1996 | 63s | [▶](https://www.youtube.com/watch?v=ZSWeurc1yMw) |
+| 22 | 挪威的森林 | 伍佰 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=gPpZJlE0Ca8) |
+| 23 | 姊妹 | 張惠妹 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=OO60xtWjLRw) |
+| 24 | 原來你什麼都不要 | 張惠妹 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=rT4FqOwn-rs) |
+| 25 | 剪愛 | 張惠妹 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=ZH9k3643BH8) |
+| 26 | 鴨子 | 蘇慧倫 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=d2T_Vy29fF0) |
+| 27 | 淚海 | 許茹芸 | 1996 | 60s | [▶](https://www.youtube.com/watch?v=NmikLTw19Mo) |
+| 28 | 朋友 | 周華健 | 1997 | 65s | [▶](https://www.youtube.com/watch?v=6lbPgfKK7m4) |
+| 29 | 聽海 | 張惠妹 | 1997 | 85s | [▶](https://www.youtube.com/watch?v=mLk61pfiHQ0) |
+| 30 | 愛我別走 | 張震嶽 | 1997 | 60s | [▶](https://www.youtube.com/watch?v=rESSeWOnTnQ) |
+| 31 | 愛很簡單 | 陶喆 | 1997 | 60s | [▶](https://www.youtube.com/watch?v=s1nlIafxVYQ) |
+| 32 | 回家 | 順子 | 1997 | 60s | [▶](https://www.youtube.com/watch?v=LnCRFNbhJkw) |
+| 33 | 對面的女孩看過來 | 任賢齊 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=6aosRlnxg9I) |
+| 34 | 傷心太平洋 | 任賢齊 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=nsHfeiGrFqo) |
+| 35 | 很愛很愛你 | 劉若英 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=3znMCsScCxo) |
+| 36 | 當 | 動力火車 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=q4aPDcZXjGg) |
+| 37 | 我是女生 | 徐懷鈺 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=wGqCROvjXrI) |
+| 38 | 紅豆 | 王菲 | 1998 | 80s | [▶](https://www.youtube.com/watch?v=oIkG2iX0TTI) |
+| 39 | 征服 | 那英 | 1998 | 60s | [▶](https://www.youtube.com/watch?v=jrLil3-x_9Y) |
+| 40 | 志明與春嬌 | 五月天 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=5VUUGZ1-nlY) |
+| 41 | 擁抱 | 五月天 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=hEgc1mS0_Ms) |
+| 42 | 後來 | 劉若英 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=t0igPuDjYUE) |
+| 43 | 陰天 | 莫文蔚 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=tYWufUugeUc) |
+| 44 | 最熟悉的陌生人 | 蕭亞軒 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=C5mI0TqrJ-4) |
+| 45 | 普通朋友 | 陶喆 | 1999 | 60s | [▶](https://www.youtube.com/watch?v=3L3Me4JXVqE) |
+| 46 | 溫柔 | 五月天 | 2000 | 95s | [▶](https://www.youtube.com/watch?v=nWb_X3ZJQjw) |
+| 47 | 黃昏 | 周傳雄 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=6ca_YHZvzls) |
+| 48 | 龍捲風 | 周杰倫 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=RPWDeLqsN0g) |
+| 49 | 天黑黑 | 孫燕姿 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=zi8z6RPYGV0) |
+| 50 | 至少還有你 | 林憶蓮 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=pQlAWZLOpgo) |
+| 51 | 勇氣 | 梁靜茹 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=nDchQNPuA0k) |
+| 52 | 有多少愛可以重來 | 迪克牛仔 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=lY0SJqEPEtM) |
+| 53 | 小薇 | 黃品源 | 2000 | 60s | [▶](https://www.youtube.com/watch?v=Yxy3Rjbhmlw) |
+| 54 | 簡單愛 | 周杰倫 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=Y4xCVlyCvX4) |
+| 55 | 安靜 | 周杰倫 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=1hI-7vj2FhE) |
+| 56 | 開不了口 | 周杰倫 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=H7hpK6cm-6k) |
+| 57 | 情非得已 | 庾澄慶 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=OedQozXSM2U) |
+| 58 | 唯一 | 王力宏 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=P7Qv4AV_StM) |
+| 59 | 死了都要愛 | 信樂團 | 2002 | 60s | [▶](https://www.youtube.com/watch?v=p-ehKBc9p9k) |
+| 60 | 綠光 | 孫燕姿 | 2002 | 60s | [▶](https://www.youtube.com/watch?v=pztQtHvZkRc) |
+| 61 | 分手快樂 | 梁靜茹 | 2002 | 60s | [▶](https://www.youtube.com/watch?v=cr2Hmu99hhI) |
+| 62 | 他一定很愛你 | 阿杜 | 2002 | 60s | [▶](https://www.youtube.com/watch?v=ZUm48lPJPLc) |
+| 63 | Superstar | S.H.E | 2003 | 60s | [▶](https://www.youtube.com/watch?v=gr5fNKK2FaA) |
+| 64 | 突然的自我 | 伍佰 | 2003 | 60s | [▶](https://www.youtube.com/watch?v=CT-P8-D8CC0) |
+| 65 | 晴天 | 周杰倫 | 2003 | 118s | [▶](https://www.youtube.com/watch?v=DYptgVvkVLQ) |
+| 66 | 遇見 | 孫燕姿 | 2003 | 60s | [▶](https://www.youtube.com/watch?v=m4nu_F_9dWU) |
+| 67 | 我們的愛 | F.I.R.飛兒樂團 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=88D2-J_pk7A) |
+| 68 | Lydia | F.I.R.飛兒樂團 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=ZOHsd6Zk7DM) |
+| 69 | 倔強 | 五月天 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=R2s-H_crYkc) |
+| 70 | 七里香 | 周杰倫 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=Bbp9ZaJD_eA) |
+| 71 | 江南 | 林俊傑 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=G97_rOdHcnY) |
+| 72 | 愛你 | 王心凌 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=NAODcPQcy9U) |
+| 73 | 說愛你 | 蔡依林 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=_Y_mlCbfn_Y) |
+| 74 | 知足 | 五月天 | 2005 | 60s | [▶](https://www.youtube.com/watch?v=_o0oeyCtoFA) |
+| 75 | 戀愛ING | 五月天 | 2005 | 60s | [▶](https://www.youtube.com/watch?v=iSkRGgYSQfY) |
+| 76 | 童話 | 光良 | 2005 | 60s | [▶](https://www.youtube.com/watch?v=bBcp_ljCBGU) |
+| 77 | 夜曲 | 周杰倫 | 2005 | 60s | [▶](https://www.youtube.com/watch?v=6Q0Pd53mojY) |
+
+## 經典（2006 以後） — 68 首
+
+| # | 歌名 | 歌手 | 年份 | 片段起點 | MV |
+|---|---|---|---|---|---|
+| 1 | 背叛 | 曹格 | 2006 | 60s | [▶](https://www.youtube.com/watch?v=IrxSeakUkMs) |
+| 2 | 小情歌 | 蘇打綠 | 2006 | 60s | [▶](https://www.youtube.com/watch?v=in8NNzwFa-s) |
+| 3 | 青花瓷 | 周杰倫 | 2007 | 70s | [▶](https://www.youtube.com/watch?v=Z8Mqw0b9ADs) |
+| 4 | 洋蔥 | 楊宗緯 | 2007 | 60s | [▶](https://www.youtube.com/watch?v=78NED_I0lU0) |
+| 5 | 日不落 | 蔡依林 | 2007 | 52s | [▶](https://www.youtube.com/watch?v=1GA8z-Wliew) |
+| 6 | 無與倫比的美麗 | 蘇打綠 | 2007 | 60s | [▶](https://www.youtube.com/watch?v=NA4otP-v6iI) |
+| 7 | 猜不透 | 丁噹 | 2008 | 60s | [▶](https://www.youtube.com/watch?v=n7A0KaEMmqc) |
+| 8 | 突然好想你 | 五月天 | 2008 | 80s | [▶](https://www.youtube.com/watch?v=GtDRcXtDg-4) |
+| 9 | 你不是真正的快樂 | 五月天 | 2008 | 60s | [▶](https://www.youtube.com/watch?v=hr8jWDyb1jg) |
+| 10 | 稻香 | 周杰倫 | 2008 | 60s | [▶](https://www.youtube.com/watch?v=sHD_z90ZKV0) |
+| 11 | 早安晨之美 | 盧廣仲 | 2008 | 60s | [▶](https://www.youtube.com/watch?v=jAlWCr5cIjE) |
+| 12 | 身騎白馬 | 徐佳瑩 | 2009 | 60s | [▶](https://www.youtube.com/watch?v=VzXOT26_Da8) |
+| 13 | 失落沙洲 | 徐佳瑩 | 2009 | 60s | [▶](https://www.youtube.com/watch?v=Ie1KcGvBN_k) |
+| 14 | 說謊 | 林宥嘉 | 2009 | 60s | [▶](https://www.youtube.com/watch?v=ftfJRzW0MPo) |
+| 15 | 王妃 | 蕭敬騰 | 2009 | 60s | [▶](https://www.youtube.com/watch?v=qnDlH_S4Fak) |
+| 16 | 雨愛 | 楊丞琳 | 2010 | 60s | [▶](https://www.youtube.com/watch?v=oec9R5ypf-o) |
+| 17 | 給我一個理由忘記 | A-Lin | 2011 | 60s | [▶](https://www.youtube.com/watch?v=F5FlN-NBGo8) |
+| 18 | 乾杯 | 五月天 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=qX2GsMj7154) |
+| 19 | 那些你很冒險的夢 | 林俊傑 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=iE0l8Tx62DE) |
+| 20 | 魔鬼中的天使 | 田馥甄 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=na_xv5iFt2Y) |
+| 21 | 夜空中最亮的星 | 逃跑計劃 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=xHq5eUR588w) |
+| 22 | 是什麼讓我遇見這樣的你 | 白安 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=aVmZpcrQBU4) |
+| 23 | 大藝術家 | 蔡依林 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=bWx-vtCSg0w) |
+| 24 | 泡沫 | 鄧紫棋 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=mGeiABBB5f8) |
+| 25 | 傷心的人別聽慢歌 | 五月天 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=xWTiOqJqkk0) |
+| 26 | 命運 | 家家 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=LWmVK8K2QhM) |
+| 27 | 模特 | 李榮浩 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=7LBUcOVmD6A) |
+| 28 | 修煉愛情 | 林俊傑 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=LWV-f6dMN3Q) |
+| 29 | 你就不要想起我 | 田馥甄 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=GsKbnsUN2RE) |
+| 30 | 醜八怪 | 薛之謙 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=mCdi-W2R_AY) |
+| 31 | 我好想你 | 蘇打綠 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=Zs8TRQ4PTYk) |
+| 32 | 平凡之路 | 朴樹 | 2014 | 60s | [▶](https://www.youtube.com/watch?v=ecTSlaNM0Z0) |
+| 33 | 大人中 | 盧廣仲 | 2014 | 60s | [▶](https://www.youtube.com/watch?v=Q0W--O7aWBg) |
+| 34 | 以後別做朋友 | 周興哲 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=Ew4VvF0DPMc) |
+| 35 | 不為誰而作的歌 | 林俊傑 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=gd38-X3HpbM) |
+| 36 | 可惜沒如果 | 林俊傑 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=vsBf_0gDxSM) |
+| 37 | 小幸運 | 田馥甄 | 2015 | 110s | [▶](https://www.youtube.com/watch?v=_sQSXwdtxlY) |
+| 38 | 演員 | 薛之謙 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=XKuL5xaKZHM) |
+| 39 | 來自天堂的魔鬼 | 鄧紫棋 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=FWtbGkpdoP4) |
+| 40 | 後來的我們 | 五月天 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=pd3eV-SG23E) |
+| 41 | 告白氣球 | 周杰倫 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=bu7nU9Mhpyo) |
+| 42 | 成全 | 林宥嘉 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=JfnQ8qtcDyQ) |
+| 43 | 山海 | 草東沒有派對 | 2016 | 90s | [▶](https://www.youtube.com/watch?v=j2311FZWoFQ) |
+| 44 | 大風吹 | 草東沒有派對 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=HqmpIQ9l-uA) |
+| 45 | 爛泥 | 草東沒有派對 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=r5z0Ob--230) |
+| 46 | 成都 | 趙雷 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=EPyFeQcDSUY) |
+| 47 | 光年之外 | 鄧紫棋 | 2016 | 55s | [▶](https://www.youtube.com/watch?v=T4SimnaiktU) |
+| 48 | 消愁 | 毛不易 | 2017 | 60s | [▶](https://www.youtube.com/watch?v=9C3Nd5dRin8) |
+| 49 | 魚仔 | 盧廣仲 | 2017 | 63s | [▶](https://www.youtube.com/watch?v=ybfWYpYhTQQ) |
+| 50 | 我還年輕 我還年輕 | 老王樂隊 | 2017 | 60s | [▶](https://www.youtube.com/watch?v=oCQnAxrkTUc) |
+| 51 | 浪子回頭 | 茄子蛋 | 2017 | 85s | [▶](https://www.youtube.com/watch?v=x3bDhtuC5yk) |
+| 52 | 有一種悲傷 | A-Lin | 2018 | 60s | [▶](https://www.youtube.com/watch?v=BRcudpJzy1I) |
+| 53 | 披星戴月的想你 | 告五人 | 2018 | 65s | [▶](https://www.youtube.com/watch?v=VpwAq7hiij0) |
+| 54 | 等你下課 | 周杰倫 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=QQucPUfXUQQ) |
+| 55 | 怎麼了 | 周興哲 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=Y2ge3KrdeWs) |
+| 56 | 年少有為 | 李榮浩 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=Dnj5Tcpev0Q) |
+| 57 | 捲菸 | 美秀集團 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=S4JLJVVjevI) |
+| 58 | 玫瑰少年 | 蔡依林 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=feOq6MWeUXA) |
+| 59 | 倒數 | 鄧紫棋 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=ma7r2HGqwXs) |
+| 60 | 想見你想見你想見你 | 八三夭 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=4iRupuNet3Q) |
+| 61 | 愛人錯過 | 告五人 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=6D79CYTxvOM) |
+| 62 | 說好不哭 | 周杰倫 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=HK7SPnGSxLM) |
+| 63 | 浪流連 | 茄子蛋 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=3Y0Ut5ozaKs) |
+| 64 | 路過人間 | 郁可唯 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=FMl7GEaYwAE) |
+| 65 | 唯一 | 告五人 | 2020 | 60s | [▶](https://www.youtube.com/watch?v=vxucCfcMFCk) |
+| 66 | Mojito | 周杰倫 | 2020 | 60s | [▶](https://www.youtube.com/watch?v=-biOGdYiF-I) |
+| 67 | 刻在我心底的名字 | 盧廣仲 | 2020 | 70s | [▶](https://www.youtube.com/watch?v=m78lJuzftcc) |
+| 68 | 如果可以 | 韋禮安 | 2021 | 60s | [▶](https://www.youtube.com/watch?v=8MG--WuNW1Y) |
+
+## 饒舌 — 50 首
+
+| # | 歌名 | 歌手 | 年份 | 片段起點 | MV |
+|---|---|---|---|---|---|
+| 1 | 雙截棍 | 周杰倫 | 2001 | 60s | [▶](https://www.youtube.com/watch?v=OR-0wptI_u0) |
+| 2 | 以父之名 | 周杰倫 | 2003 | 60s | [▶](https://www.youtube.com/watch?v=9q7JOQfcJQM) |
+| 3 | 快樂崇拜 | 潘瑋柏 feat. 張韶涵 | 2004 | 60s | [▶](https://www.youtube.com/watch?v=p3CBaikDft0) |
+| 4 | 不得不愛 | 潘瑋柏 feat. 弦子 | 2005 | 60s | [▶](https://www.youtube.com/watch?v=wuwbok3wlGE) |
+| 5 | 我愛台妹 | MC HotDog 熱狗 feat. 張震嶽 | 2006 | 45s | [▶](https://www.youtube.com/watch?v=ZQ8mn5fS5_M) |
+| 6 | 離開 | MC HotDog 熱狗 feat. 張震嶽 | 2006 | 60s | [▶](https://www.youtube.com/watch?v=NEK43tVhWMY) |
+| 7 | 差不多先生 | MC HotDog 熱狗 | 2008 | 40s | [▶](https://www.youtube.com/watch?v=mrqKvu-rqIc) |
+| 8 | 史詩 | 蛋堡 | 2009 | 60s | [▶](https://www.youtube.com/watch?v=Q9uTyjJQ0VU) |
+| 9 | 過程 | 蛋堡 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=po4I3zEsqSc) |
+| 10 | 踩腳踏車 | 蛋堡 | 2011 | 60s | [▶](https://www.youtube.com/watch?v=gW9TBojWOQE) |
+| 11 | 輕熟女27 | MC HotDog 熱狗 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=BMCGpXT69vQ) |
+| 12 | 貧民百萬歌星 | MC HotDog 熱狗 feat. 張震嶽 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=e87RsA9Y5lI) |
+| 13 | 打鐵 | 玖壹壹 | 2012 | 40s | [▶](https://www.youtube.com/watch?v=EZkW_75NK0c) |
+| 14 | 癡情的男子漢 | 玖壹壹 feat. 睿兒 | 2012 | 60s | [▶](https://www.youtube.com/watch?v=UdnSKw0wI8I) |
+| 15 | 兇手不只一個 | 小人 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=f1DAlpfC4Gg) |
+| 16 | 關於小熊 | 蛋堡 | 2013 | 60s | [▶](https://www.youtube.com/watch?v=7gCtkT1A1tA) |
+| 17 | 嘻哈庄腳情 | 玖壹壹 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=JvkqZrYJUe8) |
+| 18 | 9453 | 玖壹壹 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=6P8_hBRYxjw) |
+| 19 | 甩一甩 | 葛仲珊 feat. 比莉 | 2015 | 60s | [▶](https://www.youtube.com/watch?v=3Qk6j8w4yHU) |
+| 20 | 髒藝術家 | MC HotDog 熱狗 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=Pk4N2X_M09k) |
+| 21 | 迷途羔羊 | 兄弟本色 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=fma8xxecY38) |
+| 22 | FLY OUT | 兄弟本色 G.U.T.S | 2016 | 60s | [▶](https://www.youtube.com/watch?v=-sM8SynMM5I) |
+| 23 | 明天再擱來 | 玖壹壹 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=D3cLm-AuMU0) |
+| 24 | 歪國人 | 玖壹壹 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=kkc797WQfs0) |
+| 25 | 打破他 | 葛仲珊 feat. 瘦子E.SO | 2016 | 60s | [▶](https://www.youtube.com/watch?v=JdAxA59WTz8) |
+| 26 | 幹大事 | 頑童MJ116 | 2016 | 55s | [▶](https://www.youtube.com/watch?v=COS0pHrCi0k) |
+| 27 | 2030 | 頑童MJ116 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=MHMjzUfYeFs) |
+| 28 | 走跳 | 頑童MJ116 | 2016 | 60s | [▶](https://www.youtube.com/watch?v=aTf_9o-Vnkg) |
+| 29 | Made In China | Higher Brothers | 2017 | 60s | [▶](https://www.youtube.com/watch?v=kx_FjsAbVT4) |
+| 30 | WeChat | Higher Brothers | 2017 | 60s | [▶](https://www.youtube.com/watch?v=LsQCNtCH2sc) |
+| 31 | LOCAL | 玖壹壹 | 2017 | 60s | [▶](https://www.youtube.com/watch?v=YB7rz_2R2rs) |
+| 32 | 一生只督妳一人 | 玖壹壹 | 2017 | 60s | [▶](https://www.youtube.com/watch?v=asI8GXXoh7M) |
+| 33 | 少年董 | 頑童MJ116 | 2017 | 60s | [▶](https://www.youtube.com/watch?v=fIXTRr22_II) |
+| 34 | 快樂的甘蔗人 | Leo王 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=V_VpmWmlRS0) |
+| 35 | 陪妳過假日 | Leo王 feat. 9m88 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=DS89Vb07C-U) |
+| 36 | B.O. | ØZI feat. 9m88 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=MHKnSFlDBLQ) |
+| 37 | 下輩子 | 玖壹壹 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=f2u9F-IT9wY) |
+| 38 | 癡人說夢 | 玖壹壹 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=KKbdUiBeYGU) |
+| 39 | 當我沒愛過 | 玖壹壹 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=SiY1BWr8Uv8) |
+| 40 | 辣台妹 | 頑童MJ116 | 2018 | 45s | [▶](https://www.youtube.com/watch?v=zJx6v_APhWA) |
+| 41 | SPOTLIGHT | 頑童MJ116 | 2018 | 60s | [▶](https://www.youtube.com/watch?v=hDj47GTTjpQ) |
+| 42 | 最後的歹勢 | 玖壹壹 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=Betj_SwYX4s) |
+| 43 | 來個蹦蹦 | 玖壹壹 feat. Ella | 2019 | 48s | [▶](https://www.youtube.com/watch?v=R2V9sHAlLuQ) |
+| 44 | It's About Time | 頑童MJ116 | 2019 | 60s | [▶](https://www.youtube.com/watch?v=7XgSB5oOUFk) |
+| 45 | Without You | 高爾宣 OSN | 2019 | 50s | [▶](https://www.youtube.com/watch?v=HQDDlgGy2hg) |
+| 46 | 我好壞 | 屁孩Ryan | 2020 | 60s | [▶](https://www.youtube.com/watch?v=GZ-cYuAadvA) |
+| 47 | BROMAN | 玖壹壹 | 2020 | 60s | [▶](https://www.youtube.com/watch?v=niTLq6CJAFk) |
+| 48 | Good Evening | 高爾宣 OSN | 2020 | 60s | [▶](https://www.youtube.com/watch?v=gtnD1o1l8ZU) |
+| 49 | 男子漢的浪漫 | 玖壹壹 | 2021 | 60s | [▶](https://www.youtube.com/watch?v=imksLPHX1ZM) |
+| 50 | Change | 瘦子E.SO | 2021 | 60s | [▶](https://www.youtube.com/watch?v=HTRQ0n4yjfs) |
+
+---
+共 **195** 首・產生自 index.html 的 SONG_BANK（改歌單後可重新產生）
